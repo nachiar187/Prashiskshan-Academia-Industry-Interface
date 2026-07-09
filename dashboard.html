@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex h-screen overflow-hidden transition-colors duration-300" id="mainBody">
+
+    <!-- Sidebar Overlay for mobile -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sideBar" class="fixed md:static inset-y-0 left-0 w-64 bg-blue-900 text-white flex flex-col transition-all duration-300 transform -translate-x-full md:translate-x-0 z-50">
+        <div class="p-6 flex items-center justify-between">
+            <div class="flex items-center">
+                <i class="fas fa-graduation-cap text-2xl mr-2"></i>
+                <span class="font-bold text-xl">Prashiskshan</span>
+            </div>
+            <button onclick="toggleSidebar()" class="md:hidden text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center p-3 bg-blue-800 rounded-lg text-white">
+                <i class="fas fa-home w-6"></i> <span data-i18n="nav_dashboard">Dashboard</span>
+            </a>
+            <a href="students-list.html" class="flex items-center p-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <i class="fas fa-user-graduate w-6"></i> <span data-i18n="nav_students">Students</span>
+            </a>
+            <a href="internships.html" class="flex items-center p-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <i class="fas fa-briefcase w-6"></i> <span data-i18n="nav_internships">Internships</span>
+            </a>
+            <a href="faculty.html" class="flex items-center p-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <i class="fas fa-chalkboard-teacher w-6"></i> <span data-i18n="nav_faculty">Faculty</span>
+            </a>
+            <a href="learning.html" class="flex items-center p-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <i class="fas fa-award w-6"></i> <span data-i18n="nav_skill_learning">Skill Learning</span>
+            </a>
+            <a href="reports.html" class="flex items-center p-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <i class="fas fa-file-alt w-6"></i> <span data-i18n="nav_reports">Reports</span>
+            </a>
+            <a href="analytics.html" class="flex items-center p-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <i class="fas fa-chart-pie w-6"></i> <span data-i18n="nav_analytics">Analytics</span>
+            </a>
+            <a href="settings.html" class="flex items-center p-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <i class="fas fa-cog w-6"></i> <span data-i18n="nav_settings">Settings</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-blue-800">
+            <button onclick="logout()" class="flex items-center p-3 text-blue-100 hover:text-white w-full">
+                <i class="fas fa-sign-out-alt w-6"></i> <span data-i18n="nav_logout">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="bg-white dark:bg-gray-800 shadow-sm px-4 md:px-8 py-4 flex justify-between items-center sticky top-0 z-10 transition-colors duration-300" id="navBar">
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleSidebar()" class="md:hidden p-2 text-gray-600 dark:text-gray-300">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <h1 class="text-sm md:text-xl font-bold text-gray-800 dark:text-white truncate max-w-[150px] md:max-w-none" id="welcomeText">
+                    <span data-i18n="welcome_title">Welcome</span>, Admin
+                </h1>
+            </div>
+
+            <div class="flex items-center space-x-2 md:space-x-6">
+                <!-- Theme Toggle -->
+                <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" title="Toggle Dark Mode">
+                    <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+                </button>
+
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                        <i class="fas fa-language text-xl text-gray-600 dark:text-gray-300"></i>
+                        <span id="currentLangText" class="text-sm font-medium text-gray-700 dark:text-gray-200">EN</span>
+                    </button>
+                    <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden z-[60]">
+                        <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                        <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                        <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                        <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+                    </div>
+                </div>
+
+                <div class="hidden lg:relative lg:block">
+                    <input type="text" placeholder="Search..." class="bg-gray-100 dark:bg-gray-700 border-none rounded-full px-4 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 dark:text-white">
+                    <i class="fas fa-search absolute right-3 top-2 text-gray-400 text-xs"></i>
+                </div>
+
+                <button class="text-gray-500 dark:text-gray-400 hover:text-blue-700"><i class="fas fa-bell"></i></button>
+
+                <!-- Profile Section -->
+                <a href="profile.html" class="flex items-center space-x-2">
+                    <img id="navUserAvatar" src="https://i.pravatar.cc/150?u=admin" class="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-blue-700 object-cover">
+                    <span class="hidden md:block text-sm font-medium text-gray-700 dark:text-white" id="navUserName">Admin</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-8">
+            <h2 class="text-lg font-bold text-gray-700 dark:text-white mb-6" data-i18n="overview_title">Dashboard Overview</h2>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border-l-4 border-blue-600">
+                    <p class="text-gray-500 dark:text-gray-400 text-sm font-medium" data-i18n="stat_students">Total Students</p>
+                    <p class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">2,350</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border-l-4 border-green-500">
+                    <p class="text-gray-500 dark:text-gray-400 text-sm font-medium" data-i18n="stat_internships">Active Internships</p>
+                    <p class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">320</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border-l-4 border-purple-500">
+                    <p class="text-gray-500 dark:text-gray-400 text-sm font-medium" data-i18n="stat_credits">Credits Allocated</p>
+                    <p class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">1,120</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border-l-4 border-orange-500">
+                    <p class="text-gray-500 dark:text-gray-400 text-sm font-medium" data-i18n="stat_faculty">Faculty Members</p>
+                    <p class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">85</p>
+                </div>
+            </div>
+
+            <!-- Charts & Recent Activities -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+                <div class="lg:col-span-2 bg-white dark:bg-gray-800 p-4 md:p-6 rounded-xl shadow-sm">
+                    <h3 class="font-bold text-gray-800 dark:text-white mb-4">Internship Distribution</h3>
+                    <div class="flex flex-col md:flex-row items-center justify-around gap-6">
+                        <div class="w-40 h-40 md:w-48 md:h-48">
+                            <canvas id="donutChart"></canvas>
+                        </div>
+                        <div class="w-full md:w-1/2 h-40 md:h-48">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-4 md:p-6 rounded-xl shadow-sm">
+                    <h3 class="font-bold text-gray-800 dark:text-white mb-4">Recent Activities</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 text-sm">
+                            <div class="w-2 h-2 mt-1.5 rounded-full bg-blue-600"></div>
+                            <div>
+                                <p class="text-gray-800 dark:text-gray-200 font-medium">Internship approved for 5 students</p>
+                                <p class="text-gray-400 text-xs">5 min ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 text-sm">
+                            <div class="w-2 h-2 mt-1.5 rounded-full bg-green-500"></div>
+                            <div>
+                                <p class="text-gray-800 dark:text-gray-200 font-medium">Logbook submitted by 12 students</p>
+                                <p class="text-gray-400 text-xs">1 hour ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 text-sm">
+                            <div class="w-2 h-2 mt-1.5 rounded-full bg-orange-500"></div>
+                            <div>
+                                <p class="text-gray-800 dark:text-gray-200 font-medium">New Internship posted by TechCorp</p>
+                                <p class="text-gray-400 text-xs">1 day ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const translations = {
+            'EN': {
+                'nav_dashboard': 'Dashboard',
+                'nav_students': 'Students',
+                'nav_internships': 'Internships',
+                'nav_faculty': 'Faculty',
+                'nav_skill_learning': 'Skill Learning',
+                'nav_reports': 'Reports',
+                'nav_analytics': 'Analytics',
+                'nav_settings': 'Settings',
+                'nav_logout': 'Logout',
+                'welcome_title': 'Welcome',
+                'overview_title': 'Dashboard Overview',
+                'stat_students': 'Total Students',
+                'stat_internships': 'Active Internships',
+                'stat_credits': 'Credits Allocated',
+                'stat_faculty': 'Faculty Members'
+            },
+            'TA': {
+                'nav_dashboard': '\u0b9f\u0bbe\u0bb7\u0bcd\u0baa\u0bcb\u0bb0\u0bcd\u0b9f\u0bc1',
+                'nav_students': '\u0bbae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd\u0b95\u0bb3\u0bcd',
+                'nav_internships': '\u0baa\u0baf\u0bbf\u0bb1\u0bcd\u0b9a\u0bbf\u0b95\u0bb3\u0bcd',
+                'nav_faculty': '\u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd\u0b95\u0bb3\u0bcd',
+                'nav_skill_learning': '\u0ba4\u0bbf\u0bb1\u0ba9\u0bcd \u0b95\u0bb1\u0bcd\u0bb1\u0bb2\u0bcd',
+                'nav_reports': '\u0b85\u0bb1\u0bbf\u0b95\u0bcd\u0b95\u0bc8\u0b95\u0bb3\u0bcd',
+                'nav_analytics': '\u0baa\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bbe\u0baf\u0bcd\u0bb5\u0bc1',
+                'nav_settings': '\u0b85\u0bae\u0bc8\u0baa\u0bcd\u0baa\u0bc1\u0b95\u0bb3\u0bcd',
+                'nav_logout': '\u0bb5\u0bc6\u0bb3\u0bbf\u0baf\u0bc7\u0bb1\u0bc1',
+                'welcome_title': '\u0bb5\u0bb0\u0bb5\u0bc7\u0bb1\u0bcd\u0b95\u0bbf\u0bb1\u0bcb\u0bae\u0bcd',
+                'overview_title': '\u0b9f\u0bbe\u0bb7\u0bcd\u0baa\u0bcb\u0bb0\u0bcd\u0b9f\u0bc1 \u0b95\u0ba3\u0bcd\u0ba3\u0bcb\u0b9f\u0bcd\u0b9f\u0bae\u0bcd',
+                'stat_students': '\u0bae\u0bca\u0ba4\u0bcd\u0ba4 \u0bae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd\u0b95\u0bb3\u0bcd',
+                'stat_internships': '\u0b9a\u0bc6\u0baf\u0bb2\u0bbf\u0bb2\u0bcd \u0b81\u0bb3\u0bcd\u0bb3 \u0baa\u0baf\u0bbf\u0bb1\u0bcd\u0b9a\u0bbf\u0b95\u0bb3\u0bcd',
+                'stat_credits': '\u0b92\u0ba4\u0bc1\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f \u0bb5\u0bb0\u0bb5\u0bc1\u0b95\u0bb3\u0bcd',
+                'stat_faculty': '\u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b89\u0bb1\u0bc1\u0baa\u0bcd\u0baa\u0bbf\u0ba9\u0bb0\u0bcd\u0b95\u0bb3\u0bcd'
+            },
+            'TE': {
+                'nav_dashboard': '\u0c21\u0c3e\u0c37\u0c4d\u200c\u0c2c\u0c4b\u0c30\u0c4d\u0c21\u0c4d',
+                'nav_students': '\u0c35\u0c3f\u0c26\u0c4d\u0c2f\u0c3e\u0c30\u0c4d\u0c25\u0c41\u0c32\u0c41',
+                'nav_internships': '\u0c07\u0c02\u0c1f\u0c30\u0c4d\u0c28\u0c4d\u0c37\u0c3f\u0c2a\u0c4d\u0c32\u0c41',
+                'nav_faculty': '\u0c2b\u0c4d\u0c2f\u0c3e\u0c15\u0c32\u0c4d\u0c1f\u0c40',
+                'nav_skill_learning': '\u0c28\u0c48\u0c2a\u0c41\u0c23\u0c4d\u0c2f \u0c05\u0c2d\u0c4d\u0c2f\u0c3e\u0c38\u0c02',
+                'nav_reports': '\u0c28\u0c3f\u0c35\u0c47\u0c26\u0c3f\u0c15\u0c32\u0c41',
+                'nav_analytics': '\u0c35\u0c3f\u0c36\u0c4d\u0c32\u0c47\u0c37\u0c23\u0c32\u0c41',
+                'nav_settings': '\u0c38\u0c46\u0c1f\u0c4d\u0c1f\u0c3f\u0c02\u0c17\u0c4d\u0c32\u0c41',
+                'nav_logout': '\u0c32\u0c3e\u0c17\u0c4d\u0c05\u0c3వు\u0c1f\u0c4d',
+                'welcome_title': '\u0c3స్వ\u0c3e\u0c17\u0c24\u0c02',
+                'overview_title': '\u0c21\u0c3e\u0c37\u0c4d\u200c\u0c2c\u0c4b\u0c30\u0c4d\u0c21\u0c4d \u0c05\u0c3వ\u0c32\u0c4b\u0c15\u0c28\u0c02',
+                'stat_students': '\u0c2e\u0c4ొ\u0c24\u0c4d\u0c24\u0c02 \u0c35\u0c3f\u0c26\u0c4d\u0c2f\u0c3e\u0c30\u0c4d\u0c25\u0c41\u0c32\u0c41',
+                'stat_internships': '\u0c15\u0c4d\u0c30\u0c3f\u0c2f\u0c3e\u0c36\u0c40\u0c32 \u0c07\u0c02\u0c1f\u0c30\u0c4d\u0c28\u0c4d\u0c37\u0c3f\u0c2a\u0c4d\u0c32\u0c41',
+                'stat_credits': '\u0c15\u0c4d\u0c30\u0c46\u0c21\u0c3f\u0c1f\u0c4d\u0c38\u0c4d \u0c15\u0c47\u0c1f\u0c3e\u0c2f\u0c3f\u0c02\u0c1a\u0c2c\u0c21\u0c4d\u0c21\u0c3e\u0c2f\u0c3f',
+                'stat_faculty': '\u0c2b\u0c4d\u0c2f\u0c3e\u0c15\u0c32\u0c4d\u0c1f\u0c40 \u0c38\u0c2d\u0c4d\u0c2f\u0c41\u0c32\u0c41'
+            },
+            'ML': {
+                'nav_dashboard': '\u0d21\u0d3e\u0d37\u0d4d\u200c\u0d2c\u0d4b\u0d7c\u0d21\u0d4d',
+                'nav_students': '\u0d3വി\u0d26\u0d4d\u0d2f\u0d3e\u0d7c\u0d24\u0d4d\u0d25\u0d3f\u0d15\u0d7ൾ',
+                'nav_internships': '\u0d07\u0d28\u0d4d\u0d31\u0d47\u0d43\u0d23\u0d4d\u200d\u0d37\u0d3f\u0d2a\u0d4d\u0d2a\u0d41\u0d15\u0d3ൾ',
+                'nav_faculty': '\u0d2b\u0d3e\u0d15\u0d4d\u0d15\u0d7d\u0d31\u0d4\u0d31\u0d3f',
+                'nav_skill_learning': '\u0d28\u0d48\u0d2a\u0d41\u0d23\u0d4d\u0d2f \u0d2a\u0d22\u0d28\u0d02',
+                'nav_reports': '\u0d31\u0d3f\u0d2a\u0d4d\u0d2a\u0d4b\u0d7c\u0d1f\u0d4d\u0d1f\u0d41\u0d15\u0d3ൾ',
+                'nav_analytics': '\u0d05\u0d28\u0d32\u0d3f\u0d31\u0d4d\u0d31\u0d3f\u0d15\u0d4d\u0d38\u0d4d',
+                'nav_settings': '\u0d15\u0d4d\u0d30\u0d2e\u0d40\u0d15\u0d30\u0d23\u0d19\u0d4d\u0d19\u0d3ൾ',
+                'nav_logout': '\u0d32\u0d4b\u0d17\u0d4d\u0d13\u0d1f\u0d4d\u0d1f\u0d4d',
+                'welcome_title': '\u0d3സ്വാ\u0d17\u0d24\u0d02',
+                'overview_title': '\u0d21\u0d3e\u0d37\u0d4d\u200c\u0d2c\u0d4b\u0d7c\u0d21\u0d4d \u0d05\u0d35\u0d32\u0d4b\u0d15\u0d28\u0d02',
+                'stat_students': '\u0d06\u0d15\u0d46 \u0d3വി\u0d26\u0d4d\u0d2f\u0d3e\u0d7c\u0d24\u0d4d\u0d25\u0d3f\u0d15\u0d7ൾ',
+                'stat_internships': '\u0d38\u0d1c\u0d40\u0d35\u0d2e\u0d3e\u0d2f \u0d07\u0d28\u0d4d\u0d31\u0d47\u0d43\u0d23\u0d4d\u200d\u0d37\u0d3f\u0d2a\u0d4d\u0d2a\u0d41\u0d15\u0d3ൾ',
+                'stat_credits': '\u0d05\u0d28\u0d41\u0d35\u0d26\u0d3f\u0d1a\u0d4d\u0d1a \u0d15\u0d4d\u0d30\u0d46\u0d21\u0d3f\u0d31\u0d4d\u0d31\u0d41\u0d15\u0d3ൾ',
+                'stat_faculty': '\u0d2b\u0d3e\u0d15\u0d4d\u0d15\u0d7d\u0d31\u0d4\u0d31\u0d3f \u0d05\u0d02\u0d17\u0d19\u0d4d\u0d19\u0d3ൾ'
+            }
+        };
+
+        function applyTranslations(lang) {
+            const langData = translations[lang.toUpperCase()] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = langData[key];
+                    } else {
+                        el.innerText = langData[key];
+                    }
+                }
+            });
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sideBar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        window.onload = function() {
+            const userName = localStorage.getItem('userName') || 'Admin';
+            const userRole = localStorage.getItem('userRole') || 'Administrator';
+            if(document.getElementById('navUserName')) document.getElementById('navUserName').innerText = userName;
+            if(document.getElementById('navUserRole')) document.getElementById('navUserRole').innerText = userRole;
+
+            const welcomeTitle = document.querySelector('[data-i18n="welcome_title"]').innerText;
+            if(document.getElementById('welcomeText')) document.getElementById('welcomeText').innerHTML = `<span data-i18n="welcome_title">${welcomeTitle}</span>, ${userName}`;
+
+            const savedAvatar = localStorage.getItem('userAvatar');
+            const avatarUrl = savedAvatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=1d4ed8&color=fff`;
+            if (document.getElementById('navUserAvatar')) {
+                document.getElementById('navUserAvatar').src = avatarUrl;
+            }
+
+            if (localStorage.getItem('theme') === 'dark') {
+                enableDarkMode();
+            }
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            if (document.getElementById('currentLangText')) {
+                document.getElementById('currentLangText').innerText = savedLang;
+            }
+            applyTranslations(savedLang);
+        };
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function setLanguage(code, name) {
+            const shortName = code.toUpperCase();
+            localStorage.setItem('selectedLang', shortName);
+            if (document.getElementById('currentLangText')) {
+                document.getElementById('currentLangText').innerText = shortName;
+            }
+            if (document.getElementById('languageDropdown')) {
+                document.getElementById('languageDropdown').classList.add('hidden');
+            }
+            applyTranslations(shortName);
+        }
+
+        function toggleLanguage(e) {
+            e.stopPropagation();
+            document.getElementById('languageDropdown').classList.toggle('hidden');
+        }
+
+        function logout() {
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userAvatar');
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        const ctxDonut = document.getElementById('donutChart').getContext('2d');
+        new Chart(ctxDonut, {
+            type: 'doughnut',
+            data: {
+                labels: ['IT', 'CS', 'Mech', 'Civil', 'Others'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: ['#1d4ed8', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444'],
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Applied', 'Interview', 'Selected', 'Rejected'],
+                datasets: [{
+                    label: 'Status',
+                    data: [1200, 450, 320, 430],
+                    backgroundColor: '#1d4ed8',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students List - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex h-screen overflow-hidden transition-colors duration-300">
+
+    <!-- Sidebar -->
+    <aside id="sideBar" class="fixed md:static inset-y-0 left-0 w-64 bg-blue-900 text-white flex flex-col transition-all duration-300 transform -translate-x-full md:translate-x-0 z-50">
+        <div class="p-6 flex items-center justify-between">
+            <div class="flex items-center">
+                <i class="fas fa-graduation-cap text-2xl mr-2"></i>
+                <span class="font-bold text-xl">Prashiskshan</span>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 py-4 space-y-2">
+            <a href="dashboard.html" class="flex items-center p-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <i class="fas fa-home w-6"></i> <span data-i18n="nav_dashboard">Dashboard</span>
+            </a>
+            <a href="students-list.html" class="flex items-center p-3 bg-blue-800 rounded-lg text-white">
+                <i class="fas fa-user-graduate w-6"></i> <span data-i18n="nav_students">Students</span>
+            </a>
+            <a href="reports.html" class="flex items-center p-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <i class="fas fa-file-alt w-6"></i> <span data-i18n="nav_reports">Reports</span>
+            </a>
+            <a href="analytics.html" class="flex items-center p-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <i class="fas fa-chart-pie w-6"></i> <span data-i18n="nav_analytics">Analytics</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-blue-800">
+            <button onclick="logout()" class="flex items-center p-3 text-blue-100 hover:text-white w-full text-left">
+                <i class="fas fa-sign-out-alt w-6"></i> <span data-i18n="nav_logout">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto flex flex-col">
+        <header class="bg-white dark:bg-gray-800 shadow-sm px-8 py-4 flex justify-between items-center transition-colors duration-300">
+            <h1 class="text-xl font-bold text-gray-800 dark:text-white" data-i18n="nav_students">Students</h1>
+            <div class="flex items-center space-x-4">
+                 <!-- Theme Toggle -->
+                <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" title="Toggle Dark Mode">
+                    <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+                </button>
+
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                        <i class="fas fa-language text-xl text-gray-600 dark:text-gray-300"></i>
+                        <span id="currentLangText" class="text-sm font-medium text-gray-700 dark:text-gray-200">EN</span>
+                    </button>
+                    <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden z-[60]">
+                        <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                        <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                        <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                        <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-8">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-700">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-xs uppercase font-bold">
+                        <tr>
+                            <th class="px-6 py-4">Name</th>
+                            <th class="px-6 py-4">Course</th>
+                            <th class="px-6 py-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y dark:divide-gray-700">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                            <td class="px-6 py-4 font-medium dark:text-white">Rahul Kumar</td>
+                            <td class="px-6 py-4 text-gray-500 dark:text-gray-400">B.Tech CS</td>
+                            <td class="px-6 py-4"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">Placed</span></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                            <td class="px-6 py-4 font-medium dark:text-white">Priya Sharma</td>
+                            <td class="px-6 py-4 text-gray-500 dark:text-gray-400">B.E. Mechanical</td>
+                            <td class="px-6 py-4"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs font-bold">Searching</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const translations = {
+            'EN': {
+                'nav_dashboard': 'Dashboard',
+                'nav_students': 'Students',
+                'nav_reports': 'Reports',
+                'nav_analytics': 'Analytics',
+                'nav_logout': 'Logout'
+            },
+            'TA': {
+                'nav_dashboard': 'டாஷ்போர்டு',
+                'nav_students': 'மாணவர்கள்',
+                'nav_reports': 'அறிக்கைகள்',
+                'nav_analytics': 'பகுப்பாய்வு',
+                'nav_logout': 'வெளியேறு'
+            },
+            'TE': {
+                'nav_dashboard': 'డాష్‌బోర్డ్',
+                'nav_students': 'విద్యార్థులు',
+                'nav_reports': 'నివేదికలు',
+                'nav_analytics': 'విశ్లేషణలు',
+                'nav_logout': 'లాగ్ అవుట్'
+            },
+            'ML': {
+                'nav_dashboard': 'ഡാഷ്‌ബോർഡ്',
+                'nav_students': 'വിദ്യാർത്ഥികൾ',
+                'nav_reports': 'റിപ്പോർട്ടുകൾ',
+                'nav_analytics': 'അനലിറ്റിക്സ്',
+                'nav_logout': 'ലോഗ് ഔട്ട്'
+            }
+        };
+
+        function applyTranslations(lang) {
+            const langData = translations[lang.toUpperCase()] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = langData[key];
+                    } else {
+                        el.innerText = langData[key];
+                    }
+                }
+            });
+        }
+
+        window.onload = function() {
+            if (localStorage.getItem('theme') === 'dark') {
+                enableDarkMode();
+            }
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = savedLang;
+            applyTranslations(savedLang);
+        };
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function setLanguage(code, name) {
+            const shortName = code.toUpperCase();
+            localStorage.setItem('selectedLang', shortName);
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = shortName;
+            if(document.getElementById('languageDropdown')) document.getElementById('languageDropdown').classList.add('hidden');
+            applyTranslations(shortName);
+        }
+
+        function toggleLanguage(e) {
+            e.stopPropagation();
+            document.getElementById('languageDropdown').classList.toggle('hidden');
+        }
+
+        function logout() {
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userAvatar');
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

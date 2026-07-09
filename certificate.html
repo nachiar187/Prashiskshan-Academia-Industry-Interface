@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Certificate - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- html2pdf Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700&display=swap');
+        .cert-font { font-family: 'Libre+Baskerville', serif; }
+        .montserrat { font-family: 'Montserrat', sans-serif; }
+        .cert-border {
+            border: 20px solid #1e3a8a;
+            padding: 40px;
+            position: relative;
+        }
+        .cert-border::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 2px solid #1d4ed8;
+            pointer-events: none;
+        }
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+            .cert-container { shadow: none; margin: 0; padding: 0; border: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-200 dark:bg-gray-900 flex flex-col items-center py-10 px-4 min-h-screen transition-colors duration-300">
+
+    <div class="no-print mb-8 flex items-center space-x-4">
+        <!-- Theme Toggle -->
+        <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition shadow-md" title="Toggle Dark Mode">
+            <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+        </button>
+
+        <!-- Language Selector -->
+        <div class="relative">
+            <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 bg-white dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition shadow-md">
+                <i class="fas fa-language text-xl text-gray-600 dark:text-gray-300"></i>
+                <span id="currentLangText" class="text-sm font-medium text-gray-700 dark:text-gray-200">EN</span>
+            </button>
+            <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden z-[60]">
+                <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+            </div>
+        </div>
+
+        <button onclick="downloadPDF()" class="bg-blue-700 text-white px-6 py-2 rounded-lg font-bold shadow-lg hover:bg-blue-800 transition">
+            <i class="fas fa-file-pdf mr-2"></i> <span data-i18n="btn_download">Download PDF</span>
+        </button>
+        <button onclick="window.print()" class="bg-white dark:bg-gray-800 text-blue-700 dark:text-blue-400 border-2 border-blue-700 dark:border-blue-400 px-6 py-2 rounded-lg font-bold shadow hover:bg-blue-50 dark:hover:bg-blue-900/30 transition">
+            <i class="fas fa-print mr-2"></i> <span data-i18n="btn_print">Print</span>
+        </button>
+        <button onclick="window.location.href='learning.html'" class="bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 px-6 py-2 rounded-lg font-bold shadow hover:bg-gray-50 dark:hover:bg-gray-700 transition border dark:border-gray-700">
+            <span data-i18n="btn_back">Back to Learning</span>
+        </button>
+    </div>
+
+    <div id="certificate" class="cert-container bg-white w-full max-w-4xl shadow-2xl cert-border relative overflow-hidden">
+        <!-- Background Ornaments -->
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-blue-50 rounded-full opacity-50"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-blue-50 rounded-full opacity-50"></div>
+
+        <div class="relative z-10 text-center py-10">
+            <div class="flex justify-center mb-8">
+                <div class="flex items-center text-blue-900">
+                    <i class="fas fa-graduation-cap text-5xl mr-3"></i>
+                    <span class="text-3xl font-bold montserrat uppercase tracking-tighter">Prashiskshan</span>
+                </div>
+            </div>
+
+            <h1 class="text-xl montserrat font-bold text-blue-800 uppercase tracking-widest mb-10">Certificate of Completion</h1>
+
+            <p class="text-lg cert-font italic text-gray-600 mb-4">This is to certify that</p>
+
+            <h2 id="certName" class="text-5xl cert-font font-bold text-gray-900 mb-8 underline decoration-blue-700 decoration-2 underline-offset-8">Student Name</h2>
+
+            <p class="text-lg cert-font italic text-gray-600 mb-10">has successfully completed all requirements for the course</p>
+
+            <h3 id="certCourse" class="text-3xl montserrat font-bold text-blue-900 mb-16">Advanced Web Development</h3>
+
+            <div class="flex justify-around items-end mt-20">
+                <div class="text-center w-64 border-t-2 border-gray-300 pt-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Signature_of_Bill_Gates.svg" class="h-12 mx-auto mb-2 opacity-80" alt="Signature">
+                    <p class="text-sm font-bold montserrat text-gray-800">Director, Prashiskshan</p>
+                </div>
+
+                <div class="relative flex flex-col items-center">
+                    <div class="w-32 h-32 border-4 border-blue-900 rounded-full flex items-center justify-center relative mb-4">
+                        <i class="fas fa-award text-5xl text-blue-900"></i>
+                    </div>
+                    <p class="text-xs font-bold text-gray-400 montserrat">VERIFICATION ID: PR-2024-8892</p>
+                </div>
+
+                <div class="text-center w-64 border-t-2 border-gray-300 pt-4">
+                    <p class="text-sm font-bold montserrat text-gray-800">Date: <span id="certDate">May 24, 2024</span></p>
+                    <p class="text-xs text-gray-500 montserrat mt-2 italic">Issued by Academia-Industry Interface</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            'EN': {
+                'btn_download': 'Download PDF',
+                'btn_print': 'Print',
+                'btn_back': 'Back to Learning'
+            },
+            'TA': {
+                'btn_download': 'PDF பதிவிறக்கம்',
+                'btn_print': 'அச்சிடுக',
+                'btn_back': 'கற்றலுக்குத் திரும்பு'
+            },
+            'TE': {
+                'btn_download': 'PDF డౌన్‌లోడ్',
+                'btn_print': 'ప్రింట్',
+                'btn_back': 'లెర్నింగ్‌కు తిరిగి వెళ్లు'
+            },
+            'ML': {
+                'btn_download': 'PDF ഡൗൺലോഡ്',
+                'btn_print': 'പ്രിന്റ്',
+                'btn_back': 'പഠനത്തിലേക്ക് മടങ്ങുക'
+            }
+        };
+
+        function applyTranslations(lang) {
+            const langData = translations[lang.toUpperCase()] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    el.innerText = langData[key];
+                }
+            });
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('name') || 'Student';
+        const course = urlParams.get('course') || 'Python for Beginners';
+
+        document.getElementById('certName').innerText = name;
+        document.getElementById('certCourse').innerText = course;
+        document.getElementById('certDate').innerText = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+        function downloadPDF() {
+            const element = document.getElementById('certificate');
+            const options = {
+                margin: [0.2, 0.2],
+                filename: `${name}_${course}_Certificate.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' }
+            };
+            html2pdf().set(options).from(element).save().then(() => {
+                const currentUser = localStorage.getItem('userName') || name;
+                // Mark as completed after download using user-specific keys
+                localStorage.setItem(currentUser + '_assessment_' + course, 'completed');
+                localStorage.setItem(currentUser + '_assessment_submitted_' + course, 'true');
+
+                // Also update user-specific completed courses list
+                let completedCourses = JSON.parse(localStorage.getItem(currentUser + '_completedCourses') || '[]');
+                if (!completedCourses.includes(course)) {
+                    completedCourses.push(course);
+                    localStorage.setItem(currentUser + '_completedCourses', JSON.stringify(completedCourses));
+                }
+
+                // Show completion feedback
+                const statusDiv = document.createElement('div');
+                statusDiv.id = "completionStatus";
+                statusDiv.className = "no-print mt-4 bg-green-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg animate-bounce flex items-center";
+                statusDiv.innerHTML = '<i class="fas fa-check-circle text-2xl mr-3"></i> Assessment Marked as Completed!';
+
+                // Remove existing if any
+                const existing = document.getElementById('completionStatus');
+                if(existing) existing.remove();
+
+                document.body.insertBefore(statusDiv, document.querySelector('.no-print').nextSibling);
+
+                // Alert for confirmation
+                setTimeout(() => {
+                    alert("Assessment officially marked as completed in your records.");
+                }, 500);
+            });
+        }
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) themeIcon.classList.replace('fa-sun', 'fa-moon');
+        }
+
+        function toggleLanguage(event) {
+            event.stopPropagation();
+            document.getElementById('languageDropdown').classList.toggle('hidden');
+        }
+
+        function setLanguage(lang, name) {
+            localStorage.setItem('selectedLang', lang.toUpperCase());
+            const textEl = document.getElementById('currentLangText');
+            if (textEl) textEl.innerText = lang.toUpperCase();
+            document.getElementById('languageDropdown').classList.add('hidden');
+            applyTranslations(lang.toUpperCase());
+        }
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(event.target)) dropdown.classList.add('hidden');
+        });
+
+        window.onload = function() {
+            if (localStorage.getItem('theme') === 'dark') enableDarkMode();
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            if (document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = savedLang;
+            applyTranslations(savedLang);
+        };
+    </script>
+</body>
+</html>

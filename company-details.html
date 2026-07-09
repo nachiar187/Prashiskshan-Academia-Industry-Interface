@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Details - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <i class="fas fa-graduation-cap text-blue-700 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-blue-900 dark:text-white">Prashiskshan</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-2 md:space-x-6">
+                    <a href="internships.html" class="hidden sm:block text-gray-500 dark:text-gray-300 hover:text-blue-700 text-sm font-medium" data-i18n="nav_back">Back to Portal</a>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" title="Toggle Dark Mode">
+                        <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+                    </button>
+
+                    <!-- Language Selector -->
+                    <div class="relative">
+                        <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                            <i class="fas fa-language text-xl text-gray-600 dark:text-gray-300"></i>
+                            <span id="currentLangText" class="text-sm font-medium text-gray-700 dark:text-gray-200">EN</span>
+                        </button>
+                        <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden z-[60]">
+                            <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                            <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                            <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                            <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+                        </div>
+                    </div>
+
+                    <button onclick="logout()" class="text-gray-500 dark:text-gray-400 hover:text-red-600 transition" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+
+                    <a href="profile.html" class="flex items-center space-x-2 border-l pl-2 md:pl-6 hover:opacity-80 transition dark:border-gray-700">
+                        <img id="userAvatar" src="https://i.pravatar.cc/150?u=student" class="w-8 h-8 rounded-full border border-blue-700">
+                        <span id="userName" class="hidden md:block text-sm font-medium text-gray-700 dark:text-white">Student</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Company Header -->
+        <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-8 mb-8 transition-colors duration-300">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                <div class="w-32 h-32 bg-gray-50 dark:bg-gray-900 rounded-2xl flex items-center justify-center p-6 border border-gray-100 dark:border-gray-700">
+                    <img id="compLogo" src="" class="max-w-full max-h-full" alt="Company Logo">
+                </div>
+                <div class="flex-1 text-center md:text-left">
+                    <h1 id="compName" class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Company Name</h1>
+                    <p class="text-gray-500 dark:text-gray-400 mb-6"><i class="fas fa-globe mr-2"></i>Global Technology Leader</p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm">
+                        <span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full font-medium">Fortune 500</span>
+                        <span class="px-3 py-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full font-medium">Verified Partner</span>
+                        <span class="px-3 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-full font-medium">10+ Active Internships</span>
+                    </div>
+                </div>
+                <div>
+                    <button onclick="openApplyModal()" class="bg-blue-700 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-800 shadow-lg transition">Apply for Role</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-8">
+                <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-sm border border-gray-100 dark:border-gray-700 transition-colors duration-300">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">About the Company</h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                        We are a global leader in technology, innovation, and digital transformation. Our mission is to empower every person and every organization on the planet to achieve more. Join us as an intern and work on projects that matter.
+                    </p>
+                    <h3 class="font-bold text-gray-900 dark:text-white mb-3">Why Work With Us?</h3>
+                    <ul class="space-y-3 text-gray-600 dark:text-gray-400">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-blue-700 dark:text-blue-400 mt-1 mr-3"></i> Work on cutting-edge technology.</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-blue-700 dark:text-blue-400 mt-1 mr-3"></i> Mentorship from industry experts.</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-blue-700 dark:text-blue-400 mt-1 mr-3"></i> Opportunity for full-time conversion.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-sm border border-gray-100 dark:border-gray-700 transition-colors duration-300">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Quick Facts</h2>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-500 dark:text-gray-400">Founded</span>
+                            <span class="font-bold text-gray-800 dark:text-gray-200">1975</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500 dark:text-gray-400">Headquarters</span>
+                            <span class="font-bold text-gray-800 dark:text-gray-200">USA</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500 dark:text-gray-400">Employees</span>
+                            <span class="font-bold text-gray-800 dark:text-gray-200">200k+</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500 dark:text-gray-400">Industry</span>
+                            <span class="font-bold text-gray-800 dark:text-gray-200">Tech / Software</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apply Modal -->
+    <div id="applyModal" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl border dark:border-gray-700">
+            <div id="formContent" class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white" data-i18n="form_title">Application Form</h2>
+                    <button onclick="closeApplyModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><i class="fas fa-times text-xl"></i></button>
+                </div>
+                <form id="internshipForm" onsubmit="handleApply(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-1" data-i18n="label_name">Full Name</label>
+                        <input type="text" id="applyName" required class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your Name">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-1" data-i18n="label_email">Email ID</label>
+                        <input type="email" required class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-1" data-i18n="label_role">Select Role</label>
+                        <select class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option>Software Engineering Intern</option>
+                            <option>Data Science Intern</option>
+                            <option>UX Design Intern</option>
+                            <option>Marketing Intern</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-1" data-i18n="label_resume">Upload Resume (PDF)</label>
+                        <input type="file" accept=".pdf" class="w-full text-sm text-gray-500 dark:text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 dark:file:bg-blue-900/30 file:text-blue-700 dark:file:text-blue-400 hover:file:bg-blue-100">
+                    </div>
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-blue-700 text-white font-bold py-3 rounded-xl hover:bg-blue-800 transition" data-i18n="btn_submit">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="hidden p-12 text-center">
+                <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-check text-4xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2" data-i18n="applied_success">Applied Successfully!</h2>
+                <p class="text-gray-500 dark:text-gray-400 mb-8" data-i18n="applied_msg">Your application has been sent to the company. You'll receive an update via email soon.</p>
+                <button onclick="closeApplyModal()" class="bg-blue-700 text-white px-8 py-2 rounded-lg font-bold hover:bg-blue-800" data-i18n="btn_close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            'EN': {
+                'nav_back': 'Back to Portal',
+                'form_title': 'Application Form',
+                'label_name': 'Full Name',
+                'label_email': 'Email ID',
+                'label_role': 'Select Role',
+                'label_resume': 'Upload Resume (PDF)',
+                'btn_submit': 'Submit Application',
+                'applied_success': 'Applied Successfully!',
+                'applied_msg': 'Your application has been sent to the company. You\'ll receive an update via email soon.',
+                'btn_close': 'Close'
+            },
+            'TA': {
+                'nav_back': 'முகப்புக்கு திரும்பு',
+                'form_title': 'விண்ணப்ப படிவம்',
+                'label_name': 'முழு பெயர்',
+                'label_email': 'மின்னஞ்சல் ஐடி',
+                'label_role': 'பணியைத் தேர்ந்தெடுக்கவும்',
+                'label_resume': 'ரெஸ்யூமைப் பதிவேற்றவும் (PDF)',
+                'btn_submit': 'விண்ணப்பத்தைச் சமர்ப்பிக்கவும்',
+                'applied_success': 'வெற்றிகரமாக விண்ணப்பிக்கப்பட்டது!',
+                'applied_msg': 'உங்கள் விண்ணப்பம் நிறுவனத்திற்கு அனுப்பப்பட்டுள்ளது. மின்னஞ்சல் மூலம் விரைவில் அப்டேட் பெறுவீர்கள்.',
+                'btn_close': 'மூடு'
+            },
+            'TE': {
+                'nav_back': 'పోర్టల్‌కు తిరిగి వెళ్లు',
+                'form_title': 'దరఖాస్తు ఫారమ్',
+                'label_name': 'పూర్తి పేరు',
+                'label_email': 'ఈమెయిల్ ఐడి',
+                'label_role': 'పాత్రను ఎంచుకోండి',
+                'label_resume': 'రెజ్యూమ్‌ను అప్‌లోడ్ చేయండి (PDF)',
+                'btn_submit': 'దరఖాస్తును సమర్పించండి',
+                'applied_success': 'విజయవంతంగా దరఖాస్తు చేయబడింది!',
+                'applied_msg': 'మీ దరఖాస్తు కంపెనీకి పంపబడింది. మీరు త్వరలో ఈమెయిల్ ద్వారా అప్‌డేట్ పొందుతారు.',
+                'btn_close': 'మూసివేయి'
+            },
+            'ML': {
+                'nav_back': 'പോർട്ടലിലേക്ക് മടങ്ങുക',
+                'form_title': 'അപേക്ഷാ ഫോം',
+                'label_name': 'പൂർണ്ണനാമം',
+                'label_email': 'ഇമെയിൽ ഐഡി',
+                'label_role': 'റോൾ തിരഞ്ഞെടുക്കുക',
+                'label_resume': 'റീസ്യൂം അപ്‌ലോഡ് ചെയ്യുക (PDF)',
+                'btn_submit': 'അപേക്ഷ സമർപ്പിക്കുക',
+                'applied_success': 'വിജയകരമായി അപേക്ഷിച്ചു!',
+                'applied_msg': 'നിങ്ങളുടെ അപേക്ഷ കമ്പനിക്ക് അയച്ചു. ഉടൻ തന്നെ നിങ്ങൾക്ക് ഇമെയിൽ വഴി അറിയിപ്പ് ലഭിക്കും.',
+                'btn_close': 'അടയ്ക്കുക'
+            }
+        };
+
+        function applyTranslations(lang) {
+            const langData = translations[lang.toUpperCase()] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = langData[key];
+                    } else {
+                        el.innerText = langData[key];
+                    }
+                }
+            });
+        }
+
+        window.onload = function() {
+            if (localStorage.getItem('theme') === 'dark') {
+                enableDarkMode();
+            }
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = savedLang;
+            applyTranslations(savedLang);
+
+            const userName = localStorage.getItem('userName') || 'Student';
+            document.getElementById('userName').innerText = userName;
+
+            const savedAvatar = localStorage.getItem('userAvatar');
+            if (savedAvatar) {
+                document.getElementById('userAvatar').src = savedAvatar;
+            } else {
+                document.getElementById('userAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=1d4ed8&color=fff`;
+            }
+
+            if (document.getElementById('applyName')) {
+                document.getElementById('applyName').value = userName === 'Student' ? '' : userName;
+            }
+        };
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function setLanguage(code, name) {
+            const shortName = code.toUpperCase();
+            localStorage.setItem('selectedLang', shortName);
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = shortName;
+            if(document.getElementById('languageDropdown')) document.getElementById('languageDropdown').classList.add('hidden');
+            applyTranslations(shortName);
+        }
+
+        function toggleLanguage(e) {
+            e.stopPropagation();
+            document.getElementById('languageDropdown').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        const companies = {
+            'Microsoft': 'https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg',
+            'Google': 'https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg',
+            'Amazon': 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg',
+            'IBM': 'https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg',
+            'Netflix': 'https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg',
+            'Apple': 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
+            'Meta': 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg',
+            'Tesla': 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg',
+            'Adobe': 'https://upload.wikimedia.org/wikipedia/commons/d/d3/Adobe_Corporate_logo.svg',
+            'Intel': 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Intel-logo.svg'
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const compName = urlParams.get('comp') || 'Microsoft';
+
+        document.getElementById('compName').innerText = compName;
+        document.getElementById('compLogo').src = companies[compName];
+
+        function openApplyModal() {
+            document.getElementById('applyModal').classList.remove('hidden');
+            document.getElementById('applyModal').classList.add('flex');
+            document.getElementById('formContent').classList.remove('hidden');
+            document.getElementById('successMessage').classList.add('hidden');
+        }
+
+        function closeApplyModal() {
+            document.getElementById('applyModal').classList.add('hidden');
+            document.getElementById('applyModal').classList.remove('flex');
+        }
+
+        function handleApply(e) {
+            e.preventDefault();
+            document.getElementById('formContent').classList.add('hidden');
+            document.getElementById('successMessage').classList.remove('hidden');
+        }
+
+        function logout() {
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userAvatar');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

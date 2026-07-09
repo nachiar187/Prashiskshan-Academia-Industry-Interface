@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <i class="fas fa-graduation-cap text-blue-700 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-blue-900 dark:text-white">Prashiskshan</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-2 md:space-x-6">
+                    <a href="student-dashboard.html" class="hidden sm:block text-gray-500 dark:text-gray-300 hover:text-blue-700 text-sm font-medium" data-i18n="nav_dashboard">Dashboard</a>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" title="Toggle Dark Mode">
+                        <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+                    </button>
+
+                    <!-- Language Selector -->
+                    <div class="relative">
+                        <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                            <i class="fas fa-language text-xl text-gray-600 dark:text-gray-300"></i>
+                            <span id="currentLangText" class="text-sm font-medium text-gray-700 dark:text-gray-200">EN</span>
+                        </button>
+                        <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden z-[60]">
+                            <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                            <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                            <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                            <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+                        </div>
+                    </div>
+
+                    <a href="profile.html" class="flex items-center space-x-2 border-l pl-2 md:pl-6 hover:opacity-80 transition dark:border-gray-700">
+                        <img id="userAvatar" src="https://i.pravatar.cc/150?u=student" class="w-8 h-8 rounded-full" alt="Student">
+                        <span id="userName" class="hidden md:block text-sm font-medium text-gray-700 dark:text-white">Student</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div id="builder-container" class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden border dark:border-gray-700">
+            <!-- Header & Stepper -->
+            <div class="bg-blue-900 px-8 py-10 text-white">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold mb-2" data-i18n="builder_header">Resume Builder</h1>
+                        <p class="text-blue-200 text-sm md:text-base" data-i18n="builder_subheader">Fill in your details to generate a professional resume.</p>
+                    </div>
+                    <i class="fas fa-file-invoice text-5xl opacity-20"></i>
+                </div>
+
+                <!-- Progress Stepper -->
+                <div class="flex justify-between max-w-2xl mx-auto">
+                    <div class="flex flex-col items-center step-indicator" data-step="1">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold stepper-active mb-2">1</div>
+                        <span class="text-xs">Personal</span>
+                    </div>
+                    <div class="flex-1 h-0.5 bg-blue-800 mt-5 mx-2"></div>
+                    <div class="flex flex-col items-center step-indicator" data-step="2">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold stepper-inactive mb-2">2</div>
+                        <span class="text-xs">Education</span>
+                    </div>
+                    <div class="flex-1 h-0.5 bg-blue-800 mt-5 mx-2"></div>
+                    <div class="flex flex-col items-center step-indicator" data-step="3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold stepper-inactive mb-2">3</div>
+                        <span class="text-xs">Experience</span>
+                    </div>
+                    <div class="flex-1 h-0.5 bg-blue-800 mt-5 mx-2"></div>
+                    <div class="flex flex-col items-center step-indicator" data-step="4">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold stepper-inactive mb-2">4</div>
+                        <span class="text-xs">Skills</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Content -->
+            <div class="p-8 md:p-12">
+                <form id="resumeForm" class="space-y-8">
+                    <!-- Step 1: Personal Info -->
+                    <div id="step-1" class="step-content">
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800 dark:text-white mb-6 border-b dark:border-gray-700 pb-2" data-i18n="step1_title">Personal Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-2" data-i18n="label_name">Full Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Amit Sharma">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-2" data-i18n="label_title">Professional Title</label>
+                                <input type="text" id="title" class="w-full px-4 py-3 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Full Stack Developer">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-2" data-i18n="label_email">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="amit@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-2" data-i18n="label_phone">Phone Number</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-3 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="+91 98765 43210">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-2" data-i18n="label_summary">Professional Summary</label>
+                                <textarea id="summary" rows="4" class="w-full px-4 py-3 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Briefly describe your professional background and goals..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Education -->
+                    <div id="step-2" class="step-content step-inactive">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Education</h2>
+                        <div class="space-y-6">
+                            <div class="p-6 bg-gray-50 rounded-2xl border">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="md:col-span-2">
+                                        <label class="block text-gray-700 text-sm font-semibold mb-2">University / School</label>
+                                        <input type="text" id="edu_school" class="w-full px-4 py-3 border rounded-xl outline-none" placeholder="Delhi Technological University">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 text-sm font-semibold mb-2">Degree</label>
+                                        <input type="text" id="edu_degree" class="w-full px-4 py-3 border rounded-xl outline-none" placeholder="B.Tech in Computer Science">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 text-sm font-semibold mb-2">Year of Completion</label>
+                                        <input type="text" id="edu_year" class="w-full px-4 py-3 border rounded-xl outline-none" placeholder="2024">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Experience -->
+                    <div id="step-3" class="step-content step-inactive">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Work Experience / Projects</h2>
+                        <div class="space-y-6">
+                            <div class="p-6 bg-gray-50 rounded-2xl border">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="md:col-span-2">
+                                        <label class="block text-gray-700 text-sm font-semibold mb-2">Company / Project Name</label>
+                                        <input type="text" id="exp_company" class="w-full px-4 py-3 border rounded-xl outline-none" placeholder="Google (Internship)">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 text-sm font-semibold mb-2">Role</label>
+                                        <input type="text" id="exp_role" class="w-full px-4 py-3 border rounded-xl outline-none" placeholder="Software Engineer Intern">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 text-sm font-semibold mb-2">Duration</label>
+                                        <input type="text" id="exp_duration" class="w-full px-4 py-3 border rounded-xl outline-none" placeholder="June 2023 - Aug 2023">
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-gray-700 text-sm font-semibold mb-2">Description</label>
+                                        <textarea id="exp_desc" rows="3" class="w-full px-4 py-3 border rounded-xl outline-none" placeholder="What did you achieve?"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Skills -->
+                    <div id="step-4" class="step-content step-inactive">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Skills & Certifications</h2>
+                        <div class="grid grid-cols-1 gap-6">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-semibold mb-2">Key Skills (Comma separated)</label>
+                                <input type="text" id="skills" class="w-full px-4 py-3 border rounded-xl outline-none" placeholder="Python, JavaScript, React, SQL, Machine Learning">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-semibold mb-2">Certifications</label>
+                                <input type="text" id="certs" class="w-full px-4 py-3 border rounded-xl outline-none" placeholder="AWS Certified Developer, Google Data Analytics">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex justify-between pt-8 border-t">
+                        <button type="button" id="prevBtn" class="px-8 py-3 rounded-xl font-bold text-gray-500 hover:bg-gray-100 transition hidden">Back</button>
+                        <button type="button" id="nextBtn" class="bg-blue-700 text-white px-10 py-3 rounded-xl font-bold hover:bg-blue-800 shadow-lg transition ml-auto">Next</button>
+                        <button type="button" id="generateBtn" class="bg-green-600 text-white px-10 py-3 rounded-xl font-bold hover:bg-green-700 shadow-lg transition hidden ml-auto">Generate Resume</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Resume Preview Area (Hidden by default) -->
+        <div id="preview-container" class="hidden mt-10 space-y-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Resume Preview</h2>
+                <div class="space-x-4">
+                    <button onclick="editResume()" class="bg-white border-2 border-blue-700 text-blue-700 px-6 py-2 rounded-xl font-bold hover:bg-blue-50 transition">Edit Details</button>
+                    <button onclick="downloadPDF()" class="bg-blue-700 text-white px-8 py-2 rounded-xl font-bold hover:bg-blue-800 shadow-lg transition">
+                        <i class="fas fa-download mr-2"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resume Template -->
+            <div id="resume-template" class="bg-white p-12 shadow-2xl mx-auto w-full max-w-[800px] min-h-[1000px] text-gray-800">
+                <div class="border-b-4 border-blue-900 pb-6 mb-8 flex justify-between items-end">
+                    <div>
+                        <h1 id="p_name" class="text-4xl font-bold text-gray-900 uppercase tracking-tight">Name</h1>
+                        <p id="p_title" class="text-xl text-blue-700 font-medium mt-1">Title</p>
+                    </div>
+                    <div class="text-right text-sm text-gray-600 space-y-1">
+                        <p id="p_email"><i class="fas fa-envelope mr-2"></i>email@example.com</p>
+                        <p id="p_phone"><i class="fas fa-phone mr-2"></i>+91 00000 00000</p>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h2 class="text-lg font-bold text-blue-900 uppercase border-b mb-3">Professional Summary</h2>
+                    <p id="p_summary" class="text-sm leading-relaxed text-gray-700">Summary goes here...</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2 space-y-8">
+                        <div>
+                            <h2 class="text-lg font-bold text-blue-900 uppercase border-b mb-4">Experience</h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between items-start">
+                                        <h3 id="p_exp_role" class="font-bold text-gray-900">Role</h3>
+                                        <span id="p_exp_duration" class="text-sm text-gray-500">Duration</span>
+                                    </div>
+                                    <p id="p_exp_company" class="text-sm font-medium text-blue-700">Company</p>
+                                    <p id="p_exp_desc" class="text-xs text-gray-600 mt-2 leading-relaxed">Description...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h2 class="text-lg font-bold text-blue-900 uppercase border-b mb-4">Education</h2>
+                            <div>
+                                <div class="flex justify-between items-start">
+                                    <h3 id="p_edu_degree" class="font-bold text-gray-900">Degree</h3>
+                                    <span id="p_edu_year" class="text-sm text-gray-500">Year</span>
+                                </div>
+                                <p id="p_edu_school" class="text-sm font-medium text-blue-700">School</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-lg font-bold text-blue-900 uppercase border-b mb-4">Skills</h2>
+                            <div id="p_skills" class="flex flex-wrap gap-2">
+                                <!-- Skills will be listed here -->
+                            </div>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-blue-900 uppercase border-b mb-4">Certifications</h2>
+                            <ul id="p_certs" class="text-xs space-y-2 text-gray-700">
+                                <!-- Certs will be listed here -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            'EN': {
+                'nav_dashboard': 'Dashboard',
+                'builder_header': 'Resume Builder',
+                'builder_subheader': 'Fill in your details to generate a professional resume.',
+                'step1_title': 'Personal Information',
+                'label_name': 'Full Name',
+                'label_title': 'Professional Title',
+                'label_email': 'Email Address',
+                'label_phone': 'Phone Number',
+                'label_summary': 'Professional Summary',
+                'btn_next': 'Next',
+                'btn_back': 'Back',
+                'btn_generate': 'Generate Resume'
+            },
+            'TA': {
+                'nav_dashboard': 'டாஷ்போர்டு',
+                'builder_header': 'ரெஸ்யூம் பில்டர்',
+                'builder_subheader': 'தொழில்முறை ரெஸ்யூமை உருவாக்க உங்கள் விவரங்களை நிரப்பவும்.',
+                'step1_title': 'தனிப்பட்ட தகவல்',
+                'label_name': 'முழு பெயர்',
+                'label_title': 'தொழில்முறை தலைப்பு',
+                'label_email': 'மின்னஞ்சல் முகவரி',
+                'label_phone': 'தொலைபேசி எண்',
+                'label_summary': 'தொழில்முறை சுருக்கம்',
+                'btn_next': 'அடுத்தது',
+                'btn_back': 'பின்னால்',
+                'btn_generate': 'ரெஸ்யூமை உருவாக்கு'
+            },
+            'TE': {
+                'nav_dashboard': 'డాష్‌బోర్డ్',
+                'builder_header': 'రెజ్యూమ్ బిల్డర్',
+                'builder_subheader': 'ప్రొఫెషనల్ రెజ్యూమ్‌ని రూపొందించడానికి మీ వివరాలను నింపండి.',
+                'step1_title': 'వ్యక్తిగత సమాచారం',
+                'label_name': 'పూర్తి పేరు',
+                'label_title': 'ప్రొఫెషనల్ టైటిల్',
+                'label_email': 'ఈమెయిల్ అడ్రస్',
+                'label_phone': 'ఫోన్ నంబర్',
+                'label_summary': 'ప్రొఫెషనల్ సమ్మరీ',
+                'btn_next': 'తరువాత',
+                'btn_back': 'వెనుకకు',
+                'btn_generate': 'రెజ్యూమ్‌ని రూపొందించు'
+            },
+            'ML': {
+                'nav_dashboard': 'ഡാഷ്‌ബോർഡ്',
+                'builder_header': 'റീസ്യൂം ബിൽഡർ',
+                'builder_subheader': 'ഒരു പ്രൊഫഷണൽ റീസ്യൂം സൃഷ്ടിക്കുന്നതിന് നിങ്ങളുടെ വിശദാംശങ്ങൾ പൂരിപ്പിക്കുക.',
+                'step1_title': 'വ്യക്തിഗത വിവരങ്ങൾ',
+                'label_name': 'പൂർണ്ണനാമം',
+                'label_title': 'പ്രൊഫഷണൽ ടൈറ്റിൽ',
+                'label_email': 'ഇമെയിൽ വിലാസം',
+                'label_phone': 'ഫോൺ നമ്പർ',
+                'label_summary': 'പ്രൊഫഷണൽ സംഗ്രഹം',
+                'btn_next': 'അടുത്തത്',
+                'btn_back': 'പിന്നിലേക്ക്',
+                'btn_generate': 'റീസ്യൂം സൃഷ്ടിക്കുക'
+            }
+        };
+
+        function applyTranslations(lang) {
+            const langData = translations[lang.toUpperCase()] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = langData[key];
+                    } else {
+                        el.innerText = langData[key];
+                    }
+                }
+            });
+        }
+
+        window.onload = function() {
+            if (localStorage.getItem('theme') === 'dark') {
+                enableDarkMode();
+            }
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = savedLang;
+            applyTranslations(savedLang);
+
+            const userName = localStorage.getItem('userName') || 'Student';
+            document.getElementById('userName').innerText = userName;
+
+            const savedAvatar = localStorage.getItem('userAvatar');
+            if (savedAvatar) {
+                document.getElementById('userAvatar').src = savedAvatar;
+            } else {
+                document.getElementById('userAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=1d4ed8&color=fff`;
+            }
+
+            document.getElementById('name').value = userName === 'Student' ? '' : userName;
+        };
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function setLanguage(code, name) {
+            const shortName = code.toUpperCase();
+            localStorage.setItem('selectedLang', shortName);
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = shortName;
+            if(document.getElementById('languageDropdown')) document.getElementById('languageDropdown').classList.add('hidden');
+            applyTranslations(shortName);
+        }
+
+        function toggleLanguage(e) {
+            e.stopPropagation();
+            document.getElementById('languageDropdown').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const generateBtn = document.getElementById('generateBtn');
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                document.getElementById(`step-${currentStep}`).classList.add('step-inactive');
+                currentStep++;
+                document.getElementById(`step-${currentStep}`).classList.remove('step-inactive');
+                updateStepper();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                document.getElementById(`step-${currentStep}`).classList.add('step-inactive');
+                currentStep--;
+                document.getElementById(`step-${currentStep}`).classList.remove('step-inactive');
+                updateStepper();
+            }
+        });
+
+        function updateStepper() {
+            // Update buttons
+            if (currentStep === 1) prevBtn.classList.add('hidden');
+            else prevBtn.classList.remove('hidden');
+
+            if (currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                generateBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                generateBtn.classList.add('hidden');
+            }
+
+            // Update visuals
+            document.querySelectorAll('.step-indicator').forEach(ind => {
+                const step = parseInt(ind.dataset.step);
+                const circle = ind.querySelector('div');
+                if (step <= currentStep) {
+                    circle.className = 'w-10 h-10 rounded-full flex items-center justify-center font-bold stepper-active mb-2';
+                } else {
+                    circle.className = 'w-10 h-10 rounded-full flex items-center justify-center font-bold stepper-inactive mb-2';
+                }
+            });
+        }
+
+        generateBtn.addEventListener('click', () => {
+            // Map form to preview
+            document.getElementById('p_name').innerText = document.getElementById('name').value || 'Name';
+            document.getElementById('p_title').innerText = document.getElementById('title').value || 'Professional Title';
+            document.getElementById('p_email').innerHTML = `<i class="fas fa-envelope mr-2"></i>${document.getElementById('email').value || 'email@example.com'}`;
+            document.getElementById('p_phone').innerHTML = `<i class="fas fa-phone mr-2"></i>${document.getElementById('phone').value || '+91 00000 00000'}`;
+            document.getElementById('p_summary').innerText = document.getElementById('summary').value || 'No summary provided.';
+
+            // Experience
+            document.getElementById('p_exp_role').innerText = document.getElementById('exp_role').value || 'Job Role';
+            document.getElementById('p_exp_company').innerText = document.getElementById('exp_company').value || 'Company Name';
+            document.getElementById('p_exp_duration').innerText = document.getElementById('exp_duration').value || 'Date Range';
+            document.getElementById('p_exp_desc').innerText = document.getElementById('exp_desc').value || 'Description of work and achievements...';
+
+            // Education
+            document.getElementById('p_edu_degree').innerText = document.getElementById('edu_degree').value || 'Degree Name';
+            document.getElementById('p_edu_school').innerText = document.getElementById('edu_school').value || 'Institution Name';
+            document.getElementById('p_edu_year').innerText = document.getElementById('edu_year').value || 'Year';
+
+            // Skills
+            const skills = document.getElementById('skills').value.split(',');
+            const skillsDiv = document.getElementById('p_skills');
+            skillsDiv.innerHTML = '';
+            skills.forEach(s => {
+                if(s.trim()) {
+                    const span = document.createElement('span');
+                    span.className = 'px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-bold';
+                    span.innerText = s.trim();
+                    skillsDiv.appendChild(span);
+                }
+            });
+
+            // Certs
+            const certs = document.getElementById('certs').value.split(',');
+            const certsList = document.getElementById('p_certs');
+            certsList.innerHTML = '';
+            certs.forEach(c => {
+                if(c.trim()) {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-start';
+                    li.innerHTML = `<i class="fas fa-check-circle text-blue-700 mt-0.5 mr-2"></i>${c.trim()}`;
+                    certsList.appendChild(li);
+                }
+            });
+
+            // Switch views
+            document.getElementById('builder-container').classList.add('hidden');
+            document.getElementById('preview-container').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        });
+
+        function editResume() {
+            document.getElementById('builder-container').classList.remove('hidden');
+            document.getElementById('preview-container').classList.add('hidden');
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById('resume-template');
+            const options = {
+                margin: 0,
+                filename: `${document.getElementById('name').value || 'Resume'}_Prashiskshan.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(options).from(element).save();
+        }
+    </script>
+</body>
+</html>

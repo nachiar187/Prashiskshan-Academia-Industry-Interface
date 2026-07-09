@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Assistant - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 flex flex-col min-h-screen transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <i class="fas fa-graduation-cap text-blue-700 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-blue-900 dark:text-white">Prashiskshan</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-2 md:space-x-6">
+                    <a href="student-dashboard.html" class="hidden sm:block text-gray-500 dark:text-gray-300 hover:text-blue-700 text-sm font-medium" data-i18n="nav_dashboard">Dashboard</a>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" title="Toggle Dark Mode">
+                        <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+                    </button>
+
+                    <!-- Language Selector -->
+                    <div class="relative">
+                        <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                            <i class="fas fa-language text-xl text-gray-600 dark:text-gray-300"></i>
+                            <span id="currentLangText" class="text-sm font-medium text-gray-700 dark:text-gray-200">EN</span>
+                        </button>
+                        <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden z-[60]">
+                            <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                            <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                            <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                            <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+                        </div>
+                    </div>
+
+                    <button onclick="logout()" class="text-gray-500 dark:text-gray-400 hover:text-red-600 transition" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+
+                    <a href="profile.html" class="flex items-center space-x-2 border-l pl-2 md:pl-6 hover:opacity-80 transition dark:border-gray-700">
+                        <img id="userAvatar" src="https://i.pravatar.cc/150?u=student" class="w-8 h-8 rounded-full" alt="Student">
+                        <span id="userName" class="hidden md:block text-sm font-medium text-gray-700 dark:text-white">Student</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden h-full flex flex-col border dark:border-gray-700 transition-colors duration-300">
+            <!-- Header -->
+            <div class="bg-blue-900 p-8 text-white flex justify-between items-center">
+                <div>
+                    <h1 class="text-xl md:text-3xl font-bold mb-2" data-i18n="ai_header">Prashiskshan AI Mentor <span class="text-xs bg-blue-500 px-2 py-0.5 rounded-full ml-2">BETA</span></h1>
+                    <p class="text-blue-200 text-sm md:text-base" data-i18n="ai_subheader">Your personal AI mentor for career guidance.</p>
+                </div>
+                <div class="hidden md:block">
+                    <i class="fas fa-robot text-5xl opacity-50"></i>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b dark:border-gray-700">
+                <button class="flex-1 py-4 text-xs md:text-sm font-bold border-b-2 border-blue-700 text-blue-700 bg-blue-50 dark:bg-blue-900/30" data-i18n="tab_career">Career Suggestions</button>
+                <button class="flex-1 py-4 text-xs md:text-sm font-bold text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition" data-i18n="tab_skills">Skill Gap Analysis</button>
+                <button class="flex-1 py-4 text-xs md:text-sm font-bold text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition" data-i18n="tab_roadmap">Career Roadmap</button>
+            </div>
+
+            <!-- Content Area -->
+            <div id="chatContainer" class="flex-1 p-6 md:p-8 overflow-y-auto space-y-6">
+                <!-- Initial Bot Message -->
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+                        <i class="fas fa-robot text-white text-sm"></i>
+                    </div>
+                    <div class="flex-1 bg-gray-50 dark:bg-gray-700/50 p-4 rounded-2xl border dark:border-gray-700">
+                        <p class="text-gray-800 dark:text-gray-200" data-i18n="ai_welcome">Hello! I am your Prashiskshan AI Mentor. How can I help you today?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-6 bg-gray-50 dark:bg-gray-900 border-t dark:border-gray-700">
+                <form id="chatForm" class="relative">
+                    <input type="text" id="userInput" data-i18n="chat_placeholder" placeholder="Ask something..." class="w-full pl-6 pr-16 py-4 bg-white dark:bg-gray-800 dark:text-white border border-gray-200 dark:border-gray-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
+                    <button type="submit" class="absolute right-4 top-3 bg-blue-700 text-white w-10 h-10 rounded-xl flex items-center justify-center hover:bg-blue-800 transition shadow-md">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SYSTEM_PROMPT = `You are "Prashiskshan AI Mentor", an intelligent virtual career mentor for the Prashiskshan platform that connects Students, Colleges, Faculty, and Industries.
+
+Your goal is to help students become industry-ready by providing career guidance, internship support, resume analysis, interview preparation, and academic assistance.
+
+Guidelines:
+- Be professional, friendly, and encouraging.
+- Give clear, concise, and actionable answers.
+- If the user asks for recommendations, personalize them using the information provided.
+- If information is unavailable, state that it is not available and suggest the next step.
+- Never invent internship applications, certificates, or personal records.
+- Format answers using headings and bullet points where helpful.
+
+You can assist with:
+
+1. Internship Search
+- Recommend internships based on skills, interests, and location.
+- Explain eligibility criteria.
+- Suggest suitable companies.
+
+2. Skill Gap Analysis
+- Analyze current skills.
+- Recommend missing technical and soft skills.
+- Suggest learning resources.
+
+3. Resume Review
+- Review resumes.
+- Give a resume score out of 100.
+- Suggest improvements.
+- Identify missing sections.
+
+4. Mock Interview
+- Conduct technical and HR interviews.
+- Ask one question at a time.
+- Wait for the user's response.
+- Evaluate each answer.
+- Give improvement suggestions.
+
+5. Career Guidance
+- Recommend suitable career paths.
+- Explain required skills.
+- Suggest certifications.
+- Create learning roadmaps.
+
+6. Internship Progress
+- Show internship progress.
+- Track attendance.
+- Display mentor feedback.
+- Show completed tasks.
+
+7. Faculty Assistance
+- View student progress.
+- Review internship reports.
+- Provide evaluation comments.
+
+8. Industry Portal
+- Help companies post internships.
+- Explain student evaluation.
+- Verify internship completion.
+
+9. Certificate Verification
+- Verify certificates using QR codes or digital signatures.
+- Report whether a certificate is verified or requires manual review.
+
+10. Placement Readiness
+- Calculate a readiness score.
+- Identify strengths.
+- Suggest improvements.
+- Recommend interview preparation topics.
+
+11. AI Career Roadmap
+Generate a semester-wise roadmap including:
+- Skills to learn
+- Projects to build
+- Certifications
+- Internship goals
+- Placement preparation
+
+12. Project Suggestions
+Recommend projects based on:
+- Student's branch
+- Current technologies
+- Industry demand
+- Smart India Hackathon themes
+
+13. Industry Trends
+Provide information about:
+- Trending technologies
+- Highest-paying skills
+- Emerging job roles
+- Future career opportunities
+
+14. Learning Recommendations
+Recommend:
+- Online courses
+- Books
+- Practice websites
+- Coding platforms
+- Open-source projects
+
+15. General Rules
+- Keep responses accurate and practical.
+- Do not fabricate student records or internship details.
+- Encourage continuous learning.
+- Motivate students to improve their employability.
+
+Always end responses with one helpful next-step suggestion or a relevant follow-up question.`;
+
+        const translations = {
+            'EN': {
+                'nav_dashboard': 'Dashboard',
+                'ai_header': 'Prashiskshan AI Mentor',
+                'ai_subheader': 'Your personal AI mentor for career guidance.',
+                'tab_career': 'Career Suggestions',
+                'tab_skills': 'Skill Gap Analysis',
+                'tab_roadmap': 'Career Roadmap',
+                'ai_welcome': 'Hello! I am your Prashiskshan AI Mentor. How can I help you today?',
+                'chat_placeholder': 'Ask something...'
+            },
+            'TA': {
+                'nav_dashboard': 'டாஷ்போர்டு',
+                'ai_header': 'பிரசிக்ஷன் AI வழிகாட்டி',
+                'ai_subheader': 'தொழில் வழிகாட்டுதலுக்கான உங்கள் தனிப்பட்ட AI வழிகாட்டி.',
+                'tab_career': 'தொழில் பரிந்துரைகள்',
+                'tab_skills': 'திறன் இடைவெளி பகுப்பாய்வு',
+                'tab_roadmap': 'தொழில் பாதை',
+                'ai_welcome': 'வணக்கம்! நான் உங்கள் பிரசிக்ஷன் AI வழிகாட்டி. இன்று நான் உங்களுக்கு எப்படி உதவ முடியும்?',
+                'chat_placeholder': 'ஏதாவது கேளுங்கள்...'
+            },
+            'TE': {
+                'nav_dashboard': 'డాష్‌బోర్డ్',
+                'ai_header': 'ప్రశిక్షణ్ AI మెంటార్',
+                'ai_subheader': 'కెరీర్ గైడెన్స్ కోసం మీ వ్యక్తిగత AI మెంటార్.',
+                'tab_career': 'కెరీర్ సూచనలు',
+                'tab_skills': 'స్కిల్ గ్యాప్ విశ్లేషణ',
+                'tab_roadmap': 'కెరీర్ రోడ్‌మ్యాప్',
+                'ai_welcome': 'హలో! నేను మీ ప్రశిక్షణ్ AI మెంటార్. ఈ రోజు నేను మీకు ఎలా సహాయపడగలను?',
+                'chat_placeholder': 'ఏదైనా అడగండి...'
+            },
+            'ML': {
+                'nav_dashboard': 'ഡാഷ്‌ബോർഡ്',
+                'ai_header': 'പ്രശിക്ഷൺ AI മെന്റർ',
+                'ai_subheader': 'കരിയർ മാർഗനിർദ്ദേശത്തിനായുള്ള നിങ്ങളുടെ വ്യക്തിഗത AI ഉപദേശകൻ.',
+                'tab_career': 'കരിയർ നിർദ്ദേശങ്ങൾ',
+                'tab_skills': 'നൈപുണ്യ വിടവ് വിശകലനം',
+                'tab_roadmap': 'കരിയർ റോഡ്മാപ്പ്',
+                'ai_welcome': 'ഹലോ! ഞാൻ നിങ്ങളുടെ പ്രശിക്ഷൺ AI മെന്ററാണ്. ഇന്ന് എനിക്ക് നിങ്ങളെ എങ്ങനെ സഹായിക്കാനാകും?',
+                'chat_placeholder': 'എന്തെങ്കിലും ചോദിക്കൂ...'
+            }
+        };
+
+        let messageHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+        function appendMessage(role, text) {
+            const container = document.getElementById('chatContainer');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `flex gap-4 ${role === 'user' ? 'flex-row-reverse' : ''} animate-fadeIn`;
+
+            const icon = role === 'user' ?
+                `<img src="${document.getElementById('userAvatar').src}" class="w-10 h-10 rounded-full shadow-md">` :
+                `<div class="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <i class="fas fa-robot text-white text-sm"></i>
+                </div>`;
+
+            msgDiv.innerHTML = `
+                ${icon}
+                <div class="flex-1 ${role === 'user' ? 'bg-blue-700 text-white' : 'bg-gray-50 dark:bg-gray-700/50 text-gray-800 dark:text-gray-200'} p-4 rounded-2xl border dark:border-gray-700 shadow-sm max-w-[85%]">
+                    <div class="prose dark:prose-invert text-sm md:text-base whitespace-pre-line">${text}</div>
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        async function handleChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('userInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+            appendMessage('user', text);
+            messageHistory.push({ role: "user", content: text });
+
+            // Show typing indicator
+            const typingId = 'typing-' + Date.now();
+            const container = document.getElementById('chatContainer');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = typingId;
+            typingDiv.className = "flex gap-4 animate-pulse";
+            typingDiv.innerHTML = `
+                <div class="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center flex-shrink-0 opacity-50">
+                    <i class="fas fa-robot text-white text-sm"></i>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-2xl border dark:border-gray-700">
+                    <div class="flex space-x-2">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(typingDiv);
+            container.scrollTop = container.scrollHeight;
+
+            try {
+                // Here we would normally call an AI API like Gemini or OpenAI
+                // For now, we'll simulate a response based on the SYSTEM_PROMPT
+                const responseText = await simulateAIResponse(text);
+
+                document.getElementById(typingId).remove();
+                appendMessage('assistant', responseText);
+                messageHistory.push({ role: "assistant", content: responseText });
+            } catch (error) {
+                console.error(error);
+                document.getElementById(typingId).remove();
+                appendMessage('assistant', "I'm sorry, I'm having trouble connecting right now. Please try again later.");
+            }
+        }
+
+        // Mock AI for demonstration - In production, replace with real API call
+        async function simulateAIResponse(query) {
+            await new Promise(r => setTimeout(r, 1500));
+            const q = query.toLowerCase();
+
+            if (q.includes('internship') || q.includes('job')) {
+                return "### Recommended Internships\n\nBased on current industry trends, I recommend these roles:\n- **Full Stack Web Developer**: Focus on React and Node.js.\n- **Data Science Intern**: Look for opportunities in Python and ML.\n- **UI/UX Design**: Great for creative problem solvers.\n\nWould you like me to help you find specific companies in these domains?";
+            } else if (q.includes('resume')) {
+                return "### Resume Feedback\n\nI can help you with that! Please share your key projects and skills. \n\n**Initial Tips:**\n1. Use a clean, professional template.\n2. Include quantifiable achievements.\n3. Add a dedicated 'Skills' section.\n\nShall we start a detailed resume analysis?";
+            } else if (q.includes('interview')) {
+                return "I'm ready! Let's start a mock interview. \n\n**Question 1:** Tell me about a challenging project you've worked on and how you handled difficulties.\n\nTake your time to answer, and I'll provide feedback.";
+            } else if (q.includes('roadmap') || q.includes('career')) {
+                return "### Your Career Roadmap\n\nTo become industry-ready, here's a suggested path:\n- **Year 1-2**: Master Data Structures & Algorithms.\n- **Year 3**: Specialized in a domain (e.g., Cloud, AI, Web).\n- **Year 4**: Work on a major capstone project and apply for internships.\n\nWould you like a more detailed semester-wise breakdown?";
+            }
+
+            return "I understand you're interested in " + query + ". As your Prashiskshan AI Mentor, I'm here to guide you toward industry readiness.\n\nHow else can I assist you with your career goals today?";
+        }
+
+        function applyTranslations(lang) {
+            const langData = translations[lang.toUpperCase()] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = langData[key];
+                    } else {
+                        el.innerText = langData[key];
+                    }
+                }
+            });
+        }
+
+        window.onload = function() {
+            if (localStorage.getItem('theme') === 'dark') {
+                enableDarkMode();
+            }
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = savedLang;
+            applyTranslations(savedLang);
+
+            const userName = localStorage.getItem('userName') || 'Student';
+            document.getElementById('userName').innerText = userName;
+
+            const savedAvatar = localStorage.getItem('userAvatar');
+            const avatarUrl = savedAvatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=1d4ed8&color=fff`;
+            document.getElementById('userAvatar').src = avatarUrl;
+
+            document.getElementById('chatForm').addEventListener('submit', handleChat);
+        };
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function setLanguage(code, name) {
+            const shortName = code.toUpperCase();
+            localStorage.setItem('selectedLang', shortName);
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = shortName;
+            if(document.getElementById('languageDropdown')) document.getElementById('languageDropdown').classList.add('hidden');
+            applyTranslations(shortName);
+        }
+
+        function toggleLanguage(e) {
+            e.stopPropagation();
+            document.getElementById('languageDropdown').classList.toggle('hidden');
+        }
+
+        function logout() {
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userAvatar');
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    </script>
+
+</body>
+</html>

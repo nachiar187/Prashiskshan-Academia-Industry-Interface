@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <a href="student-dashboard.html" class="flex items-center">
+                        <i class="fas fa-graduation-cap text-blue-700 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-blue-900 dark:text-white">Prashiskshan</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <a href="student-dashboard.html" class="hidden sm:block text-gray-500 dark:text-gray-300 hover:text-blue-700 text-sm font-medium" data-i18n="nav_dashboard">Dashboard</a>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" title="Toggle Dark Mode">
+                        <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+                    </button>
+
+                    <!-- Language Selector -->
+                    <div class="relative">
+                        <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                            <i class="fas fa-language text-xl text-gray-600 dark:text-gray-300"></i>
+                            <span id="currentLangText" class="text-sm font-medium text-gray-700 dark:text-gray-200">EN</span>
+                        </button>
+                        <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden z-[60]">
+                            <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                            <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                            <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                            <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 border-l pl-2 md:pl-4 dark:border-gray-700">
+                        <img id="userAvatar" src="https://i.pravatar.cc/150?u=student" class="w-8 h-8 rounded-full" alt="Student">
+                        <span id="userNameDisplay" class="hidden sm:block text-sm font-medium text-gray-700 dark:text-white">Student</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 py-6 md:py-10">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-700">
+            <!-- Header -->
+            <div class="bg-blue-900 p-8 text-white flex flex-col md:flex-row items-center gap-6">
+                <div class="relative">
+                    <img id="profileImage" src="https://i.pravatar.cc/150?u=student" class="w-24 h-24 rounded-full border-4 border-blue-400 shadow-lg object-cover" alt="Profile">
+                    <button onclick="document.getElementById('imageUpload').click()" class="absolute bottom-0 right-0 bg-white text-blue-900 p-1.5 rounded-full shadow-md hover:bg-gray-100 transition">
+                        <i class="fas fa-camera text-xs"></i>
+                    </button>
+                    <input type="file" id="imageUpload" class="hidden" accept="image/*" onchange="handleImageUpload(event)">
+                </div>
+                <div class="text-center md:text-left">
+                    <h1 id="profileName" class="text-2xl md:text-3xl font-bold mb-1">Student Name</h1>
+                    <p class="text-blue-200 text-sm md:text-base">B.Tech - Computer Science</p>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="p-6 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Basic Info -->
+                    <div class="space-y-6">
+                        <h2 class="text-xl font-bold text-gray-800 dark:text-white border-b dark:border-gray-700 pb-2" data-i18n="personal_info">Personal Information</h2>
+                        <div>
+                            <label for="inputName" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1" data-i18n="full_name">Full Name</label>
+                            <input type="text" id="inputName" class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- Academic Info -->
+                    <div class="space-y-6">
+                        <h2 class="text-xl font-bold text-gray-800 dark:text-white border-b dark:border-gray-700 pb-2" data-i18n="academic_details">Academic Details</h2>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1" data-i18n="college">College/University</label>
+                            <input type="text" id="inputCollege" class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" value="Government Engineering College">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <button onclick="logout()" class="text-red-600 font-bold hover:underline order-2 md:order-1">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                    <div class="flex gap-4 order-1 md:order-2">
+                        <button class="px-6 py-2 rounded-xl font-bold text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-i18n="btn_cancel">Cancel</button>
+                        <button onclick="saveProfile()" class="bg-blue-700 text-white px-8 py-2 rounded-xl font-bold hover:bg-blue-800 shadow-lg transition" data-i18n="btn_save">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function logout() {
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userAvatar');
+            window.location.href = 'index.html';
+        }
+
+        const translations = {
+            'EN': {
+                'nav_dashboard': 'Dashboard',
+                'personal_info': 'Personal Information',
+                'full_name': 'Full Name',
+                'academic_details': 'Academic Details',
+                'college': 'College/University',
+                'btn_cancel': 'Cancel',
+                'btn_save': 'Save Changes'
+            },
+            'TA': {
+                'nav_dashboard': 'டாஷ்போர்டு',
+                'personal_info': 'தனிப்பட்ட தகவல்',
+                'full_name': 'முழு பெயர்',
+                'academic_details': 'கல்வி விவரங்கள்',
+                'college': 'கல்லூரி/பல்கலைக்கழகம்',
+                'btn_cancel': 'ரத்து செய்',
+                'btn_save': 'சேமி'
+            },
+            'TE': {
+                'nav_dashboard': 'డాష్‌బోర్డ్',
+                'personal_info': 'వ్యక్తిగత సమాచారం',
+                'full_name': 'పూర్తి పేరు',
+                'academic_details': 'విద్యా వివరాలు',
+                'college': 'కళాశాల/విశ్వవిద్యాలయం',
+                'btn_cancel': 'రద్దు చేయి',
+                'btn_save': 'సేవ్ చేయి'
+            },
+            'ML': {
+                'nav_dashboard': 'ഡാഷ്‌ബോർഡ്',
+                'personal_info': 'വ്യക്തിഗത വിവരങ്ങൾ',
+                'full_name': 'പൂർണ്ണനാമം',
+                'academic_details': 'വിദ്യാഭ്യാസ വിവരങ്ങൾ',
+                'college': 'കോളേജ്/യൂണിവേഴ്സിറ്റി',
+                'btn_cancel': 'റദ്ദാക്കുക',
+                'btn_save': 'സേവ് ചെയ്യുക'
+            }
+        };
+
+        function applyTranslations(lang) {
+            const langData = translations[lang] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    el.innerText = langData[key];
+                }
+            });
+        }
+
+        window.onload = function() {
+            const userName = localStorage.getItem('userName') || 'Student';
+            const userCollege = localStorage.getItem('userCollege') || 'Government Engineering College';
+
+            if(document.getElementById('userNameDisplay')) document.getElementById('userNameDisplay').innerText = userName;
+            if(document.getElementById('profileName')) document.getElementById('profileName').innerText = userName;
+            if(document.getElementById('inputName')) document.getElementById('inputName').value = userName;
+            if(document.getElementById('inputCollege')) document.getElementById('inputCollege').value = userCollege;
+
+            const savedAvatar = localStorage.getItem('userAvatar');
+            const avatarUrl = savedAvatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=1d4ed8&color=fff`;
+
+            if(document.getElementById('userAvatar')) document.getElementById('userAvatar').src = avatarUrl;
+            if(document.getElementById('profileImage')) document.getElementById('profileImage').src = avatarUrl;
+
+            if (localStorage.getItem('theme') === 'dark') {
+                enableDarkMode();
+            }
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = savedLang;
+            applyTranslations(savedLang);
+        };
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function setLanguage(code, name) {
+            const shortName = code.toUpperCase();
+            localStorage.setItem('selectedLang', shortName);
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = shortName;
+            if(document.getElementById('languageDropdown')) document.getElementById('languageDropdown').classList.add('hidden');
+            applyTranslations(shortName);
+        }
+
+        function toggleLanguage(e) {
+            e.stopPropagation();
+            document.getElementById('languageDropdown').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const dataUrl = e.target.result;
+                    localStorage.setItem('userAvatar', dataUrl);
+                    document.getElementById('profileImage').src = dataUrl;
+                    document.getElementById('userAvatar').src = dataUrl;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveProfile() {
+            const newName = document.getElementById('inputName').value;
+            const newCollege = document.getElementById('inputCollege').value;
+            localStorage.setItem('userName', newName);
+            localStorage.setItem('userCollege', newCollege);
+            alert('Profile updated successfully!');
+            location.reload();
+        }
+    </script>
+</body>
+</html>

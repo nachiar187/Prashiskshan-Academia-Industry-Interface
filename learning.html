@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Learning - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors duration-300 pb-20 md:pb-0">
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-colors duration-300" id="navBar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <i class="fas fa-graduation-cap text-blue-700 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-blue-900 dark:text-white">Prashiskshan</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" title="Toggle Dark Mode">
+                        <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+                    </button>
+
+                    <!-- Language Selector -->
+                    <div class="relative">
+                        <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                            <i class="fas fa-language text-xl text-gray-600 dark:text-gray-300"></i>
+                            <span id="currentLangText" class="text-sm font-medium text-gray-700 dark:text-gray-200">EN</span>
+                        </button>
+                        <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden z-[60]">
+                            <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                            <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                            <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                            <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+                        </div>
+                    </div>
+
+                    <button onclick="logout()" class="text-gray-500 dark:text-gray-400 hover:text-red-600 transition" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+
+                    <!-- Profile Section -->
+                    <div class="flex items-center space-x-3 border-l pl-2 md:pl-4 dark:border-gray-700">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-xs md:text-sm font-bold text-gray-800 dark:text-white" id="navUserName">Student</p>
+                        </div>
+                        <a href="profile.html" class="relative">
+                            <img id="navUserAvatar" src="https://i.pravatar.cc/150?u=student" class="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-blue-700 object-cover" alt="Student">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+        <!-- Explore Courses -->
+        <div class="mb-12">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                <h2 class="text-lg md:text-xl font-bold text-gray-800 dark:text-white" data-i18n="explore_title">Explore Courses (40+)</h2>
+                <div class="flex space-x-2 overflow-x-auto pb-2 sm:pb-0 w-full sm:w-auto scrollbar-hide">
+                    <button onclick="filterCourses('all', this)" class="filter-btn whitespace-nowrap px-4 py-2 bg-blue-700 text-white rounded-lg text-xs font-bold" data-i18n="filter_all">All</button>
+                    <button onclick="filterCourses('tech', this)" class="filter-btn whitespace-nowrap px-4 py-2 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-lg text-xs font-bold border dark:border-gray-700 hover:border-blue-700 transition" data-i18n="filter_tech">Tech</button>
+                    <button onclick="filterCourses('business', this)" class="filter-btn whitespace-nowrap px-4 py-2 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-lg text-xs font-bold border dark:border-gray-700 hover:border-blue-700 transition" data-i18n="filter_business">Business</button>
+                    <button onclick="filterCourses('design', this)" class="filter-btn whitespace-nowrap px-4 py-2 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-lg text-xs font-bold border dark:border-gray-700 hover:border-blue-700 transition" data-i18n="filter_design">Design</button>
+                </div>
+            </div>
+
+            <div id="coursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Courses will be generated here -->
+            </div>
+        </div>
+
+        <!-- Continue Learning & Certificates -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 mb-12">
+            <div id="continueLearningCard" class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-6" data-i18n="continue_learning">Continue Learning</h2>
+                <div id="continueLearningContent">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-6" data-i18n="your_certificates">Your Certificates</h2>
+                <p class="text-gray-500 dark:text-gray-400 text-xs md:text-sm mb-6" data-i18n="cert_desc">Complete courses to unlock industry-recognized certificates.</p>
+                <div id="certificatesContainer" class="space-y-3">
+                    <!-- Certificates will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t dark:border-gray-700 flex justify-around py-3 z-50">
+        <a href="student-dashboard.html" class="text-gray-400 dark:text-gray-500 flex flex-col items-center">
+            <i class="fas fa-home text-xl"></i>
+            <span class="text-[10px] mt-1 font-bold">Home</span>
+        </a>
+        <a href="internships.html" class="text-gray-400 dark:text-gray-500 flex flex-col items-center">
+            <i class="fas fa-briefcase text-xl"></i>
+            <span class="text-[10px] mt-1 font-bold">Internships</span>
+        </a>
+        <a href="learning.html" class="text-blue-700 flex flex-col items-center">
+            <i class="fas fa-book text-xl"></i>
+            <span class="text-[10px] mt-1 font-bold">Learning</span>
+        </a>
+        <a href="ai-assistant.html" class="text-gray-400 dark:text-gray-500 flex flex-col items-center">
+            <i class="fas fa-robot text-xl"></i>
+            <span class="text-[10px] mt-1 font-bold">AI Mentor</span>
+        </a>
+        <a href="profile.html" class="text-gray-400 dark:text-gray-500 flex flex-col items-center">
+            <i class="fas fa-user text-xl"></i>
+            <span class="text-[10px] mt-1 font-bold">Profile</span>
+        </a>
+    </nav>
+
+    <!-- Enrollment Modal -->
+    <div id="enrollModal" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">Course Enrollment</h2>
+                        <p id="enrollCourseName" class="text-blue-700 dark:text-blue-400 text-sm font-medium"></p>
+                    </div>
+                    <button onclick="closeEnrollModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><i class="fas fa-times text-xl"></i></button>
+                </div>
+                <form onsubmit="handleEnrollSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-1">Full Name</label>
+                        <input type="text" id="studentName" required class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your Name">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-1">College/Institution</label>
+                        <input type="text" required class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="University Name">
+                    </div>
+                    <div class="pt-4 text-center">
+                        <p class="text-[10px] md:text-xs text-gray-500 dark:text-gray-400 mb-4">By enrolling, you agree to the course terms and conditions.</p>
+                        <button type="submit" class="w-full bg-blue-700 text-white font-bold py-3 rounded-xl hover:bg-blue-800 transition shadow-lg text-sm md:text-base">Confirm Enrollment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentEnrollCourse = '';
+        let currentVideoId = '';
+
+        const translations = {
+            'EN': {
+                'explore_title': 'Explore Courses (40+)',
+                'filter_all': 'All',
+                'filter_tech': 'Tech',
+                'filter_business': 'Business',
+                'filter_design': 'Design',
+                'continue_learning': 'Continue Learning',
+                'progress_text': 'Progress',
+                'lessons_text': 'Lessons',
+                'btn_resume': 'Resume Course',
+                'your_certificates': 'Your Certificates',
+                'cert_desc': 'Complete courses to unlock industry-recognized certificates.',
+                'btn_view': 'View',
+                'enroll_btn_text': 'Enroll Now'
+            },
+            'TA': {
+                'explore_title': 'படிப்புகளை ஆராயுங்கள் (40+)',
+                'filter_all': 'அனைத்தும்',
+                'filter_tech': 'தொழில்நுட்பம்',
+                'filter_business': 'வணிகம்',
+                'filter_design': 'வடிவமைப்பு',
+                'continue_learning': 'கற்றலைத் தொடருங்கள்',
+                'progress_text': 'முன்னேற்றம்',
+                'lessons_text': 'பாடங்கள்',
+                'btn_resume': 'பாடத்தை மீண்டும் தொடங்கு',
+                'your_certificates': 'உங்கள் சான்றிதழ்கள்',
+                'cert_desc': 'சான்றிதழ்களைப் பெற படிப்புகளை முடிக்கவும்.',
+                'btn_view': 'பார்',
+                'enroll_btn_text': 'இப்போது சேருங்கள்'
+            },
+            'TE': {
+                'explore_title': 'కోర్సులను అన్వేషించండి (40+)',
+                'filter_all': 'అన్నీ',
+                'filter_tech': 'టెక్',
+                'filter_business': 'బిజినెస్',
+                'filter_design': 'డిజైన్',
+                'continue_learning': 'నేర్చుకోవడం కొనసాగించండి',
+                'progress_text': 'పురోగతి',
+                'lessons_text': 'పాఠాలు',
+                'btn_resume': 'కోర్సును తిరిగి ప్రారంభించండి',
+                'your_certificates': 'మీ సర్టిఫికేట్లు',
+                'cert_desc': 'సర్టిఫికేట్లను అన్‌లాక్ చేయడానికి కోర్సును పూర్తి చేయండి.',
+                'btn_view': 'చూడండి',
+                'enroll_btn_text': 'ఇప్పుడే చేరండి'
+            },
+            'ML': {
+                'explore_title': 'കോഴ്സുകൾ പര്യവേക്ഷണം ചെയ്യുക (40+)',
+                'filter_all': 'എല്ലാം',
+                'filter_tech': 'ടെക്',
+                'filter_business': 'ബിസിനസ്സ്',
+                'filter_design': 'ഡിസൈൻ',
+                'continue_learning': 'പഠനം തുടരുക',
+                'progress_text': 'പുരോഗതി',
+                'lessons_text': 'പാഠങ്ങൾ',
+                'btn_resume': 'കോഴ്സുകൾ പുനരാരംഭിക്കുക',
+                'your_certificates': 'നിങ്ങളുടെ സർട്ടിഫിക്കറ്റുകൾ',
+                'cert_desc': 'സർട്ടിഫിക്കറ്റുകൾ ലഭിക്കുന്നതിന് കോഴ്സുകൾ പൂർത്തിയാക്കുക.',
+                'btn_view': 'കാണുക',
+                'enroll_btn_text': 'ഇപ്പോൾ ചെയ്യുക'
+            }
+        };
+
+        const courses = [
+            { title: "Data Structures", level: "Intermediate", rating: "4.8", img: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=800&q=80", video: "B31LgI4Y4DQ", category: "tech" },
+            { title: "Web Development", level: "Beginner", rating: "4.9", img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80", video: "1pcikNlDB-4", category: "tech" },
+            { title: "Python for Beginners", level: "Beginner", rating: "4.7", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80", video: "rfscVS0vtbw", category: "tech" },
+            { title: "Machine Learning", level: "Advanced", rating: "4.6", img: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=800&q=80", video: "GwIo3gDZCVQ", category: "tech" },
+            { title: "UX Design", level: "Beginner", rating: "4.5", img: "https://images.unsplash.com/photo-1586717791821-3f44a563de4c?auto=format&fit=crop&w=800&q=80", video: "c9Wg6WMLWog", category: "design" },
+            { title: "Business Analytics", level: "Intermediate", rating: "4.4", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80", video: "wS7CZIH6Wvg", category: "business" },
+            { title: "Cyber Security", level: "Advanced", rating: "4.9", img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80", video: "inWWhr5gp70", category: "tech" },
+            { title: "Cloud Computing", level: "Intermediate", rating: "4.7", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80", video: "2LaAJq1lB1Q", category: "tech" },
+            { title: "Artificial Intelligence", level: "Advanced", rating: "4.8", img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80", video: "ad79nYk2keg", category: "tech" },
+            { title: "Blockchain Basics", level: "Beginner", rating: "4.6", img: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80", video: "yubzJw0uiE4", category: "tech" },
+            { title: "Mobile App Dev", level: "Intermediate", rating: "4.7", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80", video: "fis26HvvDII", category: "tech" },
+            { title: "Digital Marketing", level: "Beginner", rating: "4.5", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80", video: "bixR-KIJKYM", category: "business" },
+            { title: "Data Science with R", level: "Intermediate", rating: "4.6", img: "https://images.unsplash.com/photo-1551288049-bbbda536639a?auto=format&fit=crop&w=800&q=80", video: "v7De6060jZ4", category: "tech" },
+            { title: "Ethical Hacking", level: "Advanced", rating: "4.8", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80", video: "3Kq1MIfTWCE", category: "tech" },
+            { title: "Internet of Things", level: "Intermediate", rating: "4.5", img: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=800&q=80", video: "6mBO2JXKJre", category: "tech" },
+            { title: "Graphic Design", level: "Beginner", rating: "4.7", img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80", video: "9E_h6_SPSZk", category: "design" },
+            { title: "Project Management", level: "Intermediate", rating: "4.6", img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80", video: "pg9m5S2T28E", category: "business" },
+            { title: "Financial Literacy", level: "Beginner", rating: "4.8", img: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80", video: "H0vS7XfWd-Y", category: "business" },
+            { title: "Soft Skills Mastery", level: "Beginner", rating: "4.9", img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80", video: "LpZfA0CidN0", category: "business" },
+            { title: "Entrepreneurship", level: "Intermediate", rating: "4.7", img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80", video: "6u0967Rk9hM", category: "business" },
+            { title: "React.js Essentials", level: "Intermediate", rating: "4.8", img: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80", video: "w7ejDZ8SWv8", category: "tech" },
+            { title: "Node.js Backend", level: "Advanced", rating: "4.7", img: "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=800&q=80", video: "uVwtVBpw7RQ", category: "tech" },
+            { title: "SQL for Data Science", level: "Beginner", rating: "4.6", img: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80", video: "HXV3zeQKqGY", category: "tech" },
+            { title: "Advanced Java", level: "Advanced", rating: "4.9", img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80", video: "GrJmZ4Y-4Jk", category: "tech" },
+            { title: "Kotlin for Android", level: "Intermediate", rating: "4.8", img: "https://images.unsplash.com/photo-1607791374854-c07728a3028b?auto=format&fit=crop&w=800&q=80", video: "F9UC9DY-vIU", category: "tech" },
+            { title: "Swift UI Design", level: "Intermediate", rating: "4.7", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80", video: "33-HskNfMUE", category: "design" },
+            { title: "DevOps Engineering", level: "Advanced", rating: "4.6", img: "https://images.unsplash.com/photo-1667372333374-0d445838583e?auto=format&fit=crop&w=800&q=80", video: "Xrgk023l4lI", category: "tech" },
+            { title: "Docker & Kubernetes", level: "Advanced", rating: "4.8", img: "https://images.unsplash.com/photo-1605745341112-85968b193ef5?auto=format&fit=crop&w=800&q=80", video: "bhBSlnQcq2k", category: "tech" },
+            { title: "C++ Programming", level: "Beginner", rating: "4.5", img: "https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?auto=format&fit=crop&w=800&q=80", video: "vLnPwxZdW4Y", category: "tech" },
+            { title: "Game Dev with Unity", level: "Intermediate", rating: "4.7", img: "https://images.unsplash.com/photo-1552824233-92898f93c6fe?auto=format&fit=crop&w=800&q=80", video: "gB1F9G0JXOo", category: "tech" },
+            { title: "Personal Branding", level: "Beginner", rating: "4.9", img: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80", video: "2n07ItXEqzY", category: "business" },
+            { title: "Public Speaking", level: "Beginner", rating: "4.8", img: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80", video: "i5mYphUoOCs", category: "business" },
+            { title: "Emotional Intelligence", level: "Intermediate", rating: "4.7", img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80", video: "LgucChBDu1Y", category: "business" },
+            { title: "Content Writing", level: "Beginner", rating: "4.6", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80", video: "A5y7z9Lz1mU", category: "business" },
+            { title: "SEO Marketing", level: "Intermediate", rating: "4.5", img: "https://images.unsplash.com/photo-1571721795195-a2ca2d3370a9?auto=format&fit=crop&w=800&q=80", video: "DvwS7cV9GmQ", category: "business" },
+            { title: "Figma for UI/UX", level: "Beginner", rating: "4.9", img: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80", video: "Gu1so3WJICk", category: "design" },
+            { title: "Adobe Illustrator", level: "Intermediate", rating: "4.7", img: "https://images.unsplash.com/photo-1626785774625-ddc7c82a1e5c?auto=format&fit=crop&w=800&q=80", video: "Eb8T91n2TQU", category: "design" },
+            { title: "Photography Basics", level: "Beginner", rating: "4.8", img: "https://images.unsplash.com/photo-1452780212940-6f5c0d14d84a?auto=format&fit=crop&w=800&q=80", video: "V7z7BAZtarI", category: "design" },
+            { title: "Video Editing", level: "Intermediate", rating: "4.6", img: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80", video: "uQuz9bO6WpY", category: "design" },
+            { title: "3D Modeling", level: "Advanced", rating: "4.7", img: "https://images.unsplash.com/photo-1617791160505-6f00504e3519?auto=format&fit=crop&w=800&q=80", video: "hf27y9vHlP8", category: "design" }
+        ];
+
+        function applyTranslations(lang) {
+            const langData = translations[lang.toUpperCase()] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = langData[key];
+                    } else {
+                        el.innerText = langData[key];
+                    }
+                }
+            });
+        }
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function toggleLanguage(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('languageDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function setLanguage(lang, name) {
+            localStorage.setItem('selectedLang', lang.toUpperCase());
+            const textEl = document.getElementById('currentLangText');
+            if (textEl) textEl.innerText = lang.toUpperCase();
+            document.getElementById('languageDropdown').classList.add('hidden');
+            applyTranslations(lang.toUpperCase());
+        }
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        function renderCourses(filter = 'all') {
+            const grid = document.getElementById('coursesGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filteredCourses = filter === 'all'
+                ? courses
+                : courses.filter(c => c.category === filter);
+
+            filteredCourses.forEach(course => {
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-gray-800 rounded-2xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-700 hover:shadow-md transition flex flex-col group';
+                card.innerHTML = `
+                    <div class="relative overflow-hidden">
+                        <img src="${course.img}" class="h-32 md:h-40 w-full object-cover transform group-hover:scale-110 transition duration-500" alt="${course.title}">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition"></div>
+                    </div>
+                    <div class="p-4 md:p-5 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-gray-800 dark:text-white text-sm md:text-base leading-tight">${course.title}</h3>
+                        </div>
+                        <div class="flex justify-between items-center mb-4 text-[10px] md:text-xs">
+                            <span class="bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 px-2 py-1 rounded font-bold uppercase tracking-wider">${course.level}</span>
+                            <span class="text-yellow-500 font-bold flex items-center">
+                                <i class="fas fa-star mr-1"></i>${course.rating}
+                            </span>
+                        </div>
+                        <button onclick="openEnrollModal('${course.title.replace(/'/g, "\\'")}', '${course.video}')"
+                                class="mt-auto w-full bg-blue-700 text-white py-2.5 rounded-xl font-bold hover:bg-blue-800 transition-all duration-300 shadow-lg hover:shadow-blue-500/25 text-xs md:text-sm transform active:scale-95"
+                                data-i18n="enroll_btn_text">
+                            Enroll Now
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            applyTranslations(savedLang);
+        }
+
+        function renderCertificates() {
+            const container = document.getElementById('certificatesContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const userName = localStorage.getItem('userName') || 'Student';
+            const completedCourses = JSON.parse(localStorage.getItem(userName + '_completedCourses') || '[]');
+
+            if (completedCourses.length === 0) {
+                container.innerHTML = '<p class="text-xs text-gray-500 dark:text-gray-400 italic">No certificates earned yet.</p>';
+                return;
+            }
+
+            completedCourses.forEach(courseName => {
+                const certDiv = document.createElement('div');
+                certDiv.className = 'flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900/50 rounded-xl';
+                certDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-certificate text-blue-700 dark:text-blue-400 mr-3"></i>
+                        <span class="text-xs md:text-sm font-medium text-gray-700 dark:text-gray-200">${courseName} Certificate</span>
+                    </div>
+                    <button onclick="viewCertificate('${courseName}')" class="text-xs text-blue-700 dark:text-blue-400 font-bold hover:underline" data-i18n="btn_view">View & Download</button>
+                `;
+                container.appendChild(certDiv);
+            });
+        }
+
+        function renderContinueLearning() {
+            const container = document.getElementById('continueLearningContent');
+            if (!container) return;
+
+            const userName = localStorage.getItem('userName') || 'Student';
+            const currentCourse = localStorage.getItem(userName + '_currentCourse') || localStorage.getItem('currentCourse');
+            const completedCourses = JSON.parse(localStorage.getItem(userName + '_completedCourses') || '[]');
+
+            if (!currentCourse) {
+                container.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-sm italic">You haven\'t started any courses yet. Enroll in a course to begin!</p>';
+                return;
+            }
+
+            const isCompleted = completedCourses.includes(currentCourse);
+            const progress = isCompleted ? 100 : (localStorage.getItem(userName + '_video_completed_' + currentCourse) === 'true' ? 70 : 10);
+            const statusText = isCompleted ? "Course Completed" : (progress === 70 ? "Assessment Pending" : "In Progress");
+
+            container.innerHTML = `
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-12 h-12 md:w-16 md:h-16 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-book-open text-blue-700 dark:text-blue-400 text-2xl md:text-3xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-gray-800 dark:text-white text-sm md:text-base">${currentCourse}</h3>
+                        <div class="flex justify-between text-[10px] md:text-xs text-gray-500 dark:text-gray-400 mt-1 mb-2">
+                            <span><span data-i18n="progress_text">Progress</span>: ${progress}%</span>
+                            <span>${statusText}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 md:h-2">
+                            <div class="bg-blue-700 h-1.5 md:h-2 rounded-full transition-all duration-500" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="resumeCourse('${currentCourse.replace(/'/g, "\\'")}')" class="block w-full text-center bg-blue-700 text-white py-3 rounded-lg font-bold hover:bg-blue-800 transition shadow-lg text-sm" data-i18n="btn_resume">
+                    ${isCompleted ? 'Review Course' : 'Resume Learning'}
+                </button>
+            `;
+        }
+
+        function resumeCourse(courseName) {
+            const course = courses.find(c => c.title === courseName);
+            const videoId = course ? course.video : '';
+
+            window.location.href = `course-player.html?course=${encodeURIComponent(courseName)}&v=${videoId}`;
+        }
+
+        function filterCourses(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-blue-700', 'text-white');
+                b.classList.add('bg-white', 'dark:bg-gray-800', 'text-gray-600', 'dark:text-gray-300');
+            });
+            btn.classList.add('bg-blue-700', 'text-white');
+            btn.classList.remove('bg-white', 'dark:bg-gray-800', 'text-gray-600', 'dark:text-gray-300');
+            renderCourses(category);
+        }
+
+        function init() {
+            const userName = localStorage.getItem('userName') || 'Student';
+            const nameEl = document.getElementById('navUserName');
+            if(nameEl) nameEl.innerText = userName;
+
+            const savedAvatar = localStorage.getItem('userAvatar');
+            const avatarUrl = savedAvatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=1d4ed8&color=fff`;
+            const avatarEl = document.getElementById('navUserAvatar');
+            if(avatarEl) avatarEl.src = avatarUrl;
+
+            if (localStorage.getItem('theme') === 'dark') {
+                enableDarkMode();
+            }
+
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            const langTextEl = document.getElementById('currentLangText');
+            if(langTextEl) langTextEl.innerText = savedLang;
+
+            renderCourses();
+            renderContinueLearning();
+            renderCertificates();
+            applyTranslations(savedLang);
+        }
+
+        function updateLearningProgress(courseName, progress, statusText) {
+            // This is a placeholder to update the UI if needed
+            // For now, it's handled by rendering
+        }
+
+        window.addEventListener('load', init);
+
+        function openEnrollModal(courseName, videoId) {
+            currentEnrollCourse = courseName;
+            currentVideoId = videoId;
+            document.getElementById('enrollCourseName').innerText = courseName;
+            const modal = document.getElementById('enrollModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEnrollModal() {
+            const modal = document.getElementById('enrollModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleEnrollSubmit(e) {
+            e.preventDefault();
+            const userName = localStorage.getItem('userName') || 'Student';
+            localStorage.setItem(userName + '_currentCourse', currentEnrollCourse);
+            localStorage.setItem('currentCourse', currentEnrollCourse); // For backward compatibility
+            closeEnrollModal();
+            window.location.href = `course-player.html?course=${encodeURIComponent(currentEnrollCourse)}&v=${currentVideoId}`;
+        }
+
+        function viewCertificate(courseName) {
+            const name = localStorage.getItem('userName') || 'Student';
+            window.location.href = `certificate.html?course=${encodeURIComponent(courseName)}&name=${encodeURIComponent(name)}`;
+        }
+
+        function logout() {
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userAvatar');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

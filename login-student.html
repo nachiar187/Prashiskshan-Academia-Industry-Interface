@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import firebaseConfig from "./firebase-config.js";
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        window.handleLogin = async (event) => {
+            event.preventDefault();
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorElement = document.getElementById('errorMessage');
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Logging in...';
+            errorElement.classList.add('hidden');
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                console.log("Logged in:", userCredential.user);
+
+                // Save name to localStorage (extracting from email for demo)
+                const name = userCredential.user.displayName || email.split('@')[0];
+                localStorage.setItem('userName', name);
+
+                window.location.href = 'student-dashboard.html';
+            } catch (error) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                errorElement.innerText = "Invalid email or password. Please try again.";
+                errorElement.classList.remove('hidden');
+                console.error(error);
+            }
+        };
+
+        window.handleGoogleLogin = async () => {
+            const provider = new GoogleAuthProvider();
+            try {
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                localStorage.setItem('userName', user.displayName);
+                localStorage.setItem('userAvatar', user.photoURL);
+                localStorage.setItem('userRole', 'Student');
+                window.location.href = 'student-dashboard.html';
+            } catch (error) {
+                const errorElement = document.getElementById('errorMessage');
+                errorElement.innerText = "Google Sign-In failed. " + error.message;
+                errorElement.classList.remove('hidden');
+                console.error(error);
+            }
+        };
+    </script>
+    <script>
+        const translations = {
+            'EN': {
+                'student_login_title': 'Student Login',
+                'label_email': 'Email Address',
+                'label_password': 'Password',
+                'btn_login': 'Login',
+                'no_account': "Don't have an account?",
+                'register_now': 'Register Now'
+            },
+            'TA': {
+                'student_login_title': 'மாணவர் உள்நுழைவு',
+                'label_email': 'மின்னஞ்சல் முகவரி',
+                'label_password': 'கடவுச்சொல்',
+                'btn_login': 'உள்நுழை',
+                'no_account': 'கணக்கு இல்லையா?',
+                'register_now': 'இப்போது பதிவு செய்யுங்கள்'
+            },
+            'TE': {
+                'student_login_title': 'విద్యార్థి లాగిన్',
+                'label_email': 'ఈమెయిల్ చిరునామా',
+                'label_password': 'పాస్‌వర్డ్',
+                'btn_login': 'లాగిన్',
+                'no_account': 'ఖాతా లేదా?',
+                'register_now': 'ఇప్పుడే నమోదు చేసుకోండి'
+            },
+            'ML': {
+                'student_login_title': 'വിദ്യാർത്ഥി ലോഗിൻ',
+                'label_email': 'ഇമെയിൽ വിലാസം',
+                'label_password': 'പാസ്‌വേഡ്',
+                'btn_login': 'ലോഗിൻ',
+                'no_account': 'അക്കൗണ്ട് ഇല്ലേ?',
+                'register_now': 'ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക'
+            }
+        };
+
+        function applyTranslations(lang) {
+            const langData = translations[lang] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    el.innerText = langData[key];
+                }
+            });
+        }
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function toggleLanguage(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('languageDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function setLanguage(lang, name) {
+            localStorage.setItem('selectedLang', lang.toUpperCase());
+            const textEl = document.getElementById('currentLangText');
+            if (textEl) textEl.innerText = lang.toUpperCase();
+            document.getElementById('languageDropdown').classList.add('hidden');
+            applyTranslations(lang.toUpperCase());
+        }
+
+        window.addEventListener('load', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                enableDarkMode();
+            }
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = savedLang;
+            applyTranslations(savedLang);
+        });
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    </script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen transition-colors duration-300">
+
+    <!-- Controls Overlay -->
+    <div class="fixed top-4 right-4 flex items-center space-x-2 z-50">
+        <!-- Theme Toggle -->
+        <button onclick="toggleDarkMode()" class="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition" title="Toggle Dark Mode">
+            <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+        </button>
+
+        <!-- Language Selector -->
+        <div class="relative">
+            <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                <i class="fas fa-language text-xl text-gray-600 dark:text-gray-300"></i>
+                <span id="currentLangText" class="text-sm font-medium text-gray-700 dark:text-gray-200">EN</span>
+            </button>
+            <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden">
+                <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl flex max-w-4xl w-full overflow-hidden border dark:border-gray-700">
+        <!-- Left Side -->
+        <div class="hidden md:flex md:w-1/2 bg-blue-900 p-12 text-white flex-col justify-between relative overflow-hidden">
+            <div class="relative z-10">
+                <a href="index.html" class="flex items-center text-white mb-12">
+                    <i class="fas fa-graduation-cap text-2xl mr-2"></i>
+                    <span class="font-bold text-xl">Prashiskshan</span>
+                </a>
+                <h2 class="text-3xl font-bold mb-4">Start your journey with us.</h2>
+                <p class="text-blue-200">Access exclusive internships, courses and AI-powered career guidance.</p>
+            </div>
+
+            <div class="relative z-10">
+                <img src="https://img.freepik.com/free-vector/thoughtful-man-with-light-bulb-laptop_23-2148398159.jpg" alt="Student Illustration" class="w-full opacity-80">
+            </div>
+
+            <!-- Abstract circles -->
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-blue-800 rounded-full opacity-20"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 bg-blue-800 rounded-full opacity-20"></div>
+        </div>
+
+        <!-- Right Side -->
+        <div class="w-full md:w-1/2 p-8 md:p-12">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white" data-i18n="student_login_title">Student Login</h2>
+                <div class="flex space-x-2">
+                    <a href="login-industry.html" class="text-xs text-gray-500 hover:text-blue-700 dark:text-gray-400 dark:hover:text-blue-400">Industry?</a>
+                    <a href="login-faculty.html" class="text-xs text-gray-500 hover:text-blue-700 dark:text-gray-400 dark:hover:text-blue-400">Faculty?</a>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded relative mb-4 text-sm"></div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold mb-2" for="email" data-i18n="label_email">Email Address</label>
+                    <input class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-6">
+                    <div class="flex justify-between mb-2">
+                        <label class="block text-gray-700 dark:text-gray-300 text-sm font-semibold" for="password" data-i18n="label_password">Password</label>
+                        <a href="#" class="text-sm text-blue-700 dark:text-blue-400 hover:underline">Forgot Password?</a>
+                    </div>
+                    <input class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-700 text-white font-bold py-2 rounded-lg hover:bg-blue-800 transition duration-200" data-i18n="btn_login">Login</button>
+            </form>
+
+            <div class="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
+                <span data-i18n="no_account">Don't have an account?</span> <a href="register-student.html" class="text-blue-700 dark:text-blue-400 font-bold hover:underline" data-i18n="register_now">Register Now</a>
+            </div>
+
+            <div class="mt-8">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-300"></div></div>
+                    <div class="relative flex justify-center text-sm"><span class="px-2 bg-white text-gray-500">or continue with</span></div>
+                </div>
+
+                <div class="mt-6 grid grid-cols-3 gap-3">
+                    <button onclick="handleGoogleLogin()" class="flex justify-center items-center py-2 px-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                        <img src="https://www.svgrepo.com/show/355037/google.svg" class="h-5 w-5" alt="Google">
+                    </button>
+                    <button class="flex justify-center items-center py-2 px-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                        <img src="https://www.svgrepo.com/show/448234/linkedin.svg" class="h-5 w-5" alt="LinkedIn">
+                    </button>
+                    <button class="flex justify-center items-center py-2 px-4 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                        <img src="https://www.svgrepo.com/show/331414/github.svg" class="h-5 w-5" alt="GitHub">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

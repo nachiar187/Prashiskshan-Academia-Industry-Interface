@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Platform - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 h-screen flex flex-col overflow-hidden transition-colors duration-300">
+
+    <!-- Header -->
+    <header class="bg-blue-900 text-white px-6 h-16 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center">
+            <a href="learning.html" class="mr-6 hover:text-blue-300 transition"><i class="fas fa-arrow-left"></i></a>
+            <h1 id="courseTitle" class="font-bold truncate max-w-md">Course Player</h1>
+        </div>
+        <div class="flex items-center space-x-4 md:space-x-6">
+            <div class="hidden md:block">
+                <p class="text-xs text-blue-300" data-i18n="your_progress">Your Progress</p>
+                <div class="w-32 bg-blue-800 h-1.5 rounded-full mt-1">
+                    <div id="progressBar" class="bg-blue-400 h-1.5 rounded-full transition-all duration-500" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-blue-800 transition" title="Toggle Dark Mode">
+                <i id="themeIcon" class="fas fa-moon text-blue-200"></i>
+            </button>
+
+            <!-- Language Selector -->
+            <div class="relative">
+                <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 rounded-lg hover:bg-blue-800 transition">
+                    <i class="fas fa-language text-xl text-blue-200"></i>
+                    <span id="currentLangText" class="text-sm font-medium text-blue-100">EN</span>
+                </button>
+                <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden z-[60]">
+                    <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                    <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                    <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                    <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+                </div>
+            </div>
+
+            <button onclick="window.location.href='student-dashboard.html'" class="bg-blue-800 px-4 py-1 rounded text-sm hover:bg-blue-700 transition" data-i18n="exit_btn">Exit</button>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <!-- Main Player Area -->
+        <main class="flex-1 overflow-y-auto bg-black flex flex-col">
+            <div id="videoArea" class="flex-1 flex items-center justify-center bg-gray-900">
+                <div class="w-full max-w-4xl px-4">
+                    <div class="video-container rounded-xl shadow-2xl overflow-hidden bg-black border border-gray-800">
+                        <iframe id="mainVideo" src="https://www.youtube.com/embed/BtK19IIGYZw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Area (Hidden initially) -->
+            <div id="quizArea" class="hidden flex-1 overflow-y-auto p-8 bg-white dark:bg-gray-900">
+                <div class="max-w-2xl mx-auto">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center" data-i18n="assessment_title">Final Assessment</h2>
+                    <div id="quizForm" class="space-y-8">
+                        <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700">
+                            <p class="font-bold text-gray-800 dark:text-gray-200 mb-4">1. What is the primary purpose of this course?</p>
+                            <div class="space-y-3">
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q1" class="mr-3"> Skill Development</label>
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q1" class="mr-3"> Entertainment</label>
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q1" class="mr-3"> Gaming</label>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700">
+                            <p class="font-bold text-gray-800 dark:text-gray-200 mb-4">2. Which concept was most emphasized in the video?</p>
+                            <div class="space-y-3">
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q2" class="mr-3"> Practical Implementation</label>
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q2" class="mr-3"> Theoretical Only</label>
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q2" class="mr-3"> Not Applicable</label>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700">
+                            <p class="font-bold text-gray-800 dark:text-gray-200 mb-4">3. How would you apply this knowledge in real scenarios?</p>
+                            <div class="space-y-3">
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q3" class="mr-3"> Real-world Projects</label>
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q3" class="mr-3"> Just for Exams</label>
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q3" class="mr-3"> None of the above</label>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700">
+                            <p class="font-bold text-gray-800 dark:text-gray-200 mb-4">4. What is the recommended next step after this level?</p>
+                            <div class="space-y-3">
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q4" class="mr-3"> Advanced Training</label>
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q4" class="mr-3"> Quit Learning</label>
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q4" class="mr-3"> Ignore the topic</label>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700">
+                            <p class="font-bold text-gray-800 dark:text-gray-200 mb-4">5. Did you find the overall course content helpful?</p>
+                            <div class="space-y-3">
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q5" class="mr-3"> Yes, Very Much</label>
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q5" class="mr-3"> Somewhat</label>
+                                <label class="flex items-center p-3 border dark:border-gray-700 rounded-xl hover:bg-white dark:hover:bg-gray-700 cursor-pointer transition text-gray-700 dark:text-gray-300"><input type="radio" name="q5" class="mr-3"> No</label>
+                            </div>
+                        </div>
+                        <button onclick="finishQuiz()" class="w-full bg-blue-700 text-white font-bold py-4 rounded-2xl hover:bg-blue-800 shadow-xl transition transform active:scale-95" data-i18n="submit_btn">Submit Assessment & Unlock Certificate</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs/Description -->
+            <div class="bg-white dark:bg-gray-800 border-t dark:border-gray-700 p-6 flex-shrink-0">
+                <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div>
+                        <h2 id="lessonTitle" class="text-xl font-bold text-gray-900 dark:text-white">Course Materials & Assessment</h2>
+                        <p id="lessonStatus" class="text-gray-500 dark:text-gray-400 text-sm mt-1">Please complete the video and take the assessment to unlock your certificate.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex space-x-4">
+                            <button class="flex items-center text-gray-500 dark:text-gray-400 hover:text-blue-700 dark:hover:text-blue-400 transition"><i class="fas fa-file-download mr-2"></i> Resources</button>
+                            <button class="flex items-center text-gray-500 dark:text-gray-400 hover:text-blue-700 dark:hover:text-blue-400 transition"><i class="fas fa-comments mr-2"></i> Discussions</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar (Lesson List) -->
+        <aside class="w-80 bg-white dark:bg-gray-800 border-l dark:border-gray-700 overflow-y-auto flex flex-col">
+            <div class="p-5 border-b dark:border-gray-700 sticky top-0 bg-white dark:bg-gray-800 z-10">
+                <h3 class="font-bold text-gray-900 dark:text-white">Course Content</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">1 Section • Assessment Available</p>
+            </div>
+            <div class="flex-1 divide-y dark:divide-gray-700">
+                <div class="p-4 bg-blue-50 dark:bg-blue-900/20">
+                    <h4 class="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider mb-3">Module 1: Complete Training</h4>
+                    <div class="space-y-1">
+                        <button class="w-full flex items-start p-2 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-900 dark:text-blue-100 text-left text-sm font-medium">
+                            <i class="fas fa-play-circle mt-1 mr-3 text-blue-700 dark:text-blue-400"></i>
+                            <span>1. Full Training Video</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Module 2: Assessment</h4>
+                    <div class="space-y-1">
+                        <button type="button" onclick="startQuiz()" id="quizBtn" class="w-full flex items-center p-3 rounded-xl border-2 border-blue-200 dark:border-blue-900/50 text-blue-700 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition text-sm font-bold cursor-pointer relative z-30">
+                            <i class="fas fa-edit mr-3"></i>
+                            <span id="quizBtnText" data-i18n="take_assessment">Take Final Assessment</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        const translations = {
+            'EN': {
+                'your_progress': 'Your Progress',
+                'exit_btn': 'Exit',
+                'assessment_title': 'Final Assessment',
+                'submit_btn': 'Submit Assessment & Unlock Certificate',
+                'completed_status': 'Course completed! You can now view and download your certificate.',
+                'take_assessment': 'Take Final Assessment',
+                'assessment_completed': 'Assessment Completed'
+            },
+            'TA': {
+                'your_progress': 'உங்கள் முன்னேற்றம்',
+                'exit_btn': 'வெளியேறு',
+                'assessment_title': 'இறுதி மதிப்பீடு',
+                'submit_btn': 'மதிப்பீட்டைச் சமர்ப்பித்து சான்றிதழைப் பெறுங்கள்',
+                'completed_status': 'பாடம் முடிந்தது! நீங்கள் இப்போது உங்கள் சான்றிதழைப் பார்க்கலாம் மற்றும் பதிவிறக்கம் செய்யலாம்.',
+                'take_assessment': 'இறுதி மதிப்பீட்டை எடுக்கவும்',
+                'assessment_completed': 'மதிப்பீடு முடிந்தது'
+            },
+            'TE': {
+                'your_progress': 'మీ పురోగతి',
+                'exit_btn': 'నిష్క్రమించు',
+                'assessment_title': 'చివరి అసెస్‌మెంట్',
+                'submit_btn': 'అసెస్‌మెంట్‌ను సమర్పించండి మరియు సర్టిఫికేట్‌ను అన్‌లాక్ చేయండి',
+                'completed_status': 'కోర్సు పూర్తయింది! మీరు ఇప్పుడు మీ సర్టిఫికేట్‌ను చూడవచ్చు మరియు డౌన్‌లోడ్ చేసుకోవచ్చు.',
+                'take_assessment': 'చివరి అసెస్‌మెంట్ తీసుకోండి',
+                'assessment_completed': 'అసెస్‌మెంట్ పూర్తయింది'
+            },
+            'ML': {
+                'your_progress': 'നിങ്ങളുടെ പുരോഗതി',
+                'exit_btn': 'പുറത്തുകടക്കുക',
+                'assessment_title': 'അവസാന വിലയിരുത്തൽ',
+                'submit_btn': 'വിലയിരുത്തൽ സമർപ്പിക്കുക, സർട്ടിഫിക്കറ്റ് അൺലോക്ക് ചെയ്യുക',
+                'completed_status': 'കോഴ്സ് പൂർത്തിയായി! നിങ്ങൾക്ക് ഇപ്പോൾ നിങ്ങളുടെ സർട്ടിഫിക്കറ്റ് കാണാനും ഡൗൺലോഡ് ചെയ്യാനും കഴിയും.',
+                'take_assessment': 'അവസാന വിലയിരുത്തൽ നടത്തുക',
+                'assessment_completed': 'വിലയിരുത്തൽ പൂർത്തിയായി'
+            }
+        };
+
+        function applyTranslations(lang) {
+            const langData = translations[lang.toUpperCase()] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = langData[key];
+                    } else {
+                        el.innerText = langData[key];
+                    }
+                }
+            });
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const course = urlParams.get('course') || 'Python for Beginners';
+        const videoId = urlParams.get('v') || 'BtK19IIGYZw';
+        const userName = localStorage.getItem('userName') || 'Student';
+
+        document.getElementById('courseTitle').innerText = course;
+        document.getElementById('mainVideo').src = `https://www.youtube.com/embed/${videoId}`;
+
+        function initCoursePlayer() {
+            if (localStorage.getItem('theme') === 'dark') {
+                enableDarkMode();
+            }
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            if(document.getElementById('currentLangText')) document.getElementById('currentLangText').innerText = savedLang;
+            applyTranslations(savedLang);
+
+            // Restore progress if assessment was submitted for this specific user
+            if (localStorage.getItem(userName + '_assessment_submitted_' + course) === 'true') {
+                updateAssessmentCompleteUI();
+            }
+        }
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                themeIcon.classList.replace('text-blue-200', 'text-yellow-400');
+            }
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                themeIcon.classList.replace('text-yellow-400', 'text-blue-200');
+            }
+        }
+
+        function toggleLanguage(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('languageDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function setLanguage(lang, name) {
+            localStorage.setItem('selectedLang', lang.toUpperCase());
+            const textEl = document.getElementById('currentLangText');
+            if (textEl) textEl.innerText = lang.toUpperCase();
+            document.getElementById('languageDropdown').classList.add('hidden');
+            applyTranslations(lang.toUpperCase());
+        }
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initCoursePlayer);
+        } else {
+            initCoursePlayer();
+        }
+
+        function updateAssessmentCompleteUI() {
+            document.getElementById('progressBar').style.width = '100%';
+            const quizBtn = document.getElementById('quizBtn');
+            if(quizBtn) {
+                quizBtn.disabled = true;
+                quizBtn.innerHTML = '<i class="fas fa-check mr-3"></i><span data-i18n="assessment_completed">Assessment Completed</span>';
+                quizBtn.classList.remove('border-blue-200', 'text-blue-700', 'border-gray-200', 'text-gray-400', 'cursor-not-allowed');
+                quizBtn.classList.add('border-green-500', 'text-green-700');
+            }
+            const status = document.getElementById('lessonStatus');
+            if(status) {
+                status.setAttribute('data-i18n', 'completed_status');
+                status.innerText = "Course completed! You can now view and download your certificate.";
+                status.classList.remove('text-gray-500');
+                status.classList.add('text-green-600');
+            }
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            applyTranslations(savedLang);
+        }
+
+        function startQuiz() {
+            console.log("Starting Quiz...");
+            const videoArea = document.getElementById('videoArea');
+            const quizArea = document.getElementById('quizArea');
+
+            if (videoArea && quizArea) {
+                videoArea.style.display = 'none';
+                quizArea.classList.remove('hidden');
+                quizArea.style.display = 'block';
+
+                // Scroll to top of assessment
+                const mainArea = document.querySelector('main');
+                if (mainArea) mainArea.scrollTop = 0;
+            }
+
+            const progressBar = document.getElementById('progressBar');
+            if (progressBar) progressBar.style.width = '80%';
+
+            const lessonTitle = document.getElementById('lessonTitle');
+            if (lessonTitle) lessonTitle.innerText = 'Final Assessment';
+        }
+
+        function finishQuiz() {
+            // Validate all 5 questions are answered
+            for(let i=1; i<=5; i++) {
+                if(!document.querySelector(`input[name="q${i}"]:checked`)) {
+                    alert(`Please answer all 5 questions before submitting.`);
+                    return;
+                }
+            }
+
+            // Mark as submitted in localStorage using user-specific keys
+            localStorage.setItem(userName + '_assessment_submitted_' + course, 'true');
+            localStorage.setItem(userName + '_video_completed_' + course, 'true');
+
+            // Mark as completed in user-specific list
+            let completedCourses = JSON.parse(localStorage.getItem(userName + '_completedCourses') || '[]');
+            if (!completedCourses.includes(course)) {
+                completedCourses.push(course);
+                localStorage.setItem(userName + '_completedCourses', JSON.stringify(completedCourses));
+            }
+
+            // Redirect directly to certificate for download
+            window.location.href = `certificate.html?course=${encodeURIComponent(course)}&name=${encodeURIComponent(userName)}`;
+        }
+    </script>
+</body>
+</html>

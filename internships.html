@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Portal - Prashiskshan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <i class="fas fa-graduation-cap text-blue-700 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-blue-900 dark:text-white">Prashiskshan</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-2 md:space-x-6">
+                    <a href="student-dashboard.html" class="hidden sm:block text-gray-500 dark:text-gray-300 hover:text-blue-700 text-sm font-medium" data-i18n="nav_dashboard">Dashboard</a>
+                    <a href="learning.html" class="hidden sm:block text-gray-500 dark:text-gray-300 hover:text-blue-700 text-sm font-medium" data-i18n="nav_learning">Learning</a>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" title="Toggle Dark Mode">
+                        <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-yellow-400"></i>
+                    </button>
+
+                    <!-- Language Selector -->
+                    <div class="relative">
+                        <button onclick="toggleLanguage(event)" class="flex items-center space-x-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                            <i class="fas fa-language text-xl text-gray-600 dark:text-gray-300"></i>
+                            <span id="currentLangText" class="text-sm font-medium text-gray-700 dark:text-gray-200">EN</span>
+                        </button>
+                        <div id="languageDropdown" class="absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl shadow-xl hidden z-[60]">
+                            <button onclick="setLanguage('en', 'English')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">English</button>
+                            <button onclick="setLanguage('ta', 'தமிழ்')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">தமிழ் (Tamil)</button>
+                            <button onclick="setLanguage('te', 'తెలుగు')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">తెలుగు (Telugu)</button>
+                            <button onclick="setLanguage('ml', 'മലയാളം')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-50 dark:hover:bg-blue-900 text-gray-700 dark:text-gray-200">മലയാളം (Malayalam)</button>
+                        </div>
+                    </div>
+
+                    <button onclick="logout()" class="text-gray-500 dark:text-gray-400 hover:text-red-600 transition" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+
+                    <a href="profile.html" class="flex items-center space-x-2 border-l pl-2 md:pl-6 hover:opacity-80 transition dark:border-gray-700">
+                        <img id="userAvatar" src="https://i.pravatar.cc/150?u=student" class="w-8 h-8 rounded-full border border-blue-700">
+                        <span id="userName" class="hidden md:block text-sm font-medium text-gray-700 dark:text-white">Student</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+        <!-- Search & Filter -->
+        <div class="flex flex-col md:flex-row gap-4 mb-10">
+            <div class="relative flex-1">
+                <input type="text" id="searchInput" oninput="handleSearch()" data-i18n="search_placeholder" placeholder="Search internships, companies or roles..." class="w-full pl-12 pr-4 py-3 bg-white dark:bg-gray-800 dark:text-white border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
+                <i class="fas fa-search absolute left-4 top-4 text-gray-400"></i>
+            </div>
+            <button class="bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 px-6 py-3 rounded-xl flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 shadow-sm transition">
+                <i class="fas fa-filter mr-2 text-blue-700 dark:text-blue-400"></i>
+                <span class="font-medium dark:text-white" data-i18n="filter_text">Filter</span>
+            </button>
+        </div>
+
+        <div class="mb-12">
+            <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-6" data-i18n="featured_title">Explore Internships (30+)</h2>
+            <div id="internshipsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Internships will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Internship Application Modal -->
+    <div id="detailsModal" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex items-center">
+                        <div id="modalIcon" class="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4">
+                            <!-- Icon here -->
+                        </div>
+                        <div>
+                            <h2 id="modalTitle" class="text-xl font-bold text-gray-900 dark:text-white"></h2>
+                            <p id="modalCompany" class="text-blue-700 dark:text-blue-400 font-medium"></p>
+                        </div>
+                    </div>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><i class="fas fa-times text-xl"></i></button>
+                </div>
+
+                <div id="modalActionArea">
+                    <form id="applyForm" onsubmit="handleApplySubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold mb-1 uppercase">Full Name</label>
+                            <input type="text" id="applyName" required class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold mb-1 uppercase">Degree</label>
+                                <input type="text" id="applyDegree" placeholder="e.g. B.Tech CS" required class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold mb-1 uppercase">Batch</label>
+                                <input type="text" id="applyBatch" placeholder="2025" required class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold mb-1 uppercase">Key Skills</label>
+                            <input type="text" id="applySkills" placeholder="e.g. React, Python, UI Design" required class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold mb-1 uppercase">Resume Link (GDrive/Portfolio)</label>
+                            <input type="url" id="applyResume" placeholder="https://..." required class="w-full px-4 py-2 border dark:border-gray-700 dark:bg-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-blue-700 text-white py-3 rounded-xl font-bold hover:bg-blue-800 transition shadow-lg mt-4 transform active:scale-95">Submit Application</button>
+                    </form>
+                </div>
+
+                <div id="successMessage" class="hidden text-center py-8">
+                    <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-check-circle text-green-600 dark:text-green-400 text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Applied Successfully!</h3>
+                    <p class="text-gray-500 dark:text-gray-400 mb-6">Your application for <span id="successRole" class="font-bold text-blue-700"></span> has been submitted to <span id="successCompany" class="font-bold text-blue-700"></span>.</p>
+                    <button onclick="closeModal()" class="px-8 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-lg font-bold hover:bg-gray-200 dark:hover:bg-gray-600 transition">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const internships = [
+            { id: 1, role: "Software Engineering Intern", company: "Microsoft", icon: "fab fa-microsoft", location: "Remote", stipend: "₹40,000 / month", duration: "6 Months" },
+            { id: 2, role: "Frontend Developer Intern", company: "Google", icon: "fab fa-google", location: "Bangalore", stipend: "₹50,000 / month", duration: "3 Months" },
+            { id: 3, role: "Data Science Intern", company: "Amazon", icon: "fab fa-amazon", location: "Hyderabad", stipend: "₹45,000 / month", duration: "6 Months" },
+            { id: 4, role: "Product Design Intern", company: "Meta", icon: "fab fa-facebook", location: "Remote", stipend: "₹35,000 / month", duration: "4 Months" },
+            { id: 5, role: "Backend Intern (Go/Node)", company: "Uber", icon: "fab fa-uber", location: "Pune", stipend: "₹30,000 / month", duration: "6 Months" },
+            { id: 6, role: "Cyber Security Intern", company: "Cisco", icon: "fas fa-shield-alt", location: "Chennai", stipend: "₹25,000 / month", duration: "6 Months" },
+            { id: 7, role: "Mobile App Developer", company: "Flipkart", icon: "fas fa-shopping-cart", location: "Bangalore", stipend: "₹35,000 / month", duration: "3 Months" },
+            { id: 8, role: "AI/ML Intern", company: "NVIDIA", icon: "fas fa-microchip", location: "Remote", stipend: "₹60,000 / month", duration: "6 Months" },
+            { id: 9, role: "Marketing Analytics", company: "Salesforce", icon: "fab fa-salesforce", location: "Mumbai", stipend: "₹20,000 / month", duration: "4 Months" },
+            { id: 10, role: "UI/UX Intern", company: "Adobe", icon: "fas fa-pen-nib", location: "Noida", stipend: "₹40,000 / month", duration: "6 Months" },
+            { id: 11, role: "Cloud Architect Intern", company: "IBM", icon: "fab fa-ibm", location: "Remote", stipend: "₹30,000 / month", duration: "6 Months" },
+            { id: 12, role: "Autopilot Software Intern", company: "Tesla", icon: "fas fa-car", location: "Bangalore", stipend: "₹55,000 / month", duration: "6 Months" },
+            { id: 13, role: "Data Engineer Intern", company: "Spotify", icon: "fab fa-spotify", location: "Remote", stipend: "₹45,000 / month", duration: "3 Months" },
+            { id: 14, role: "Content Recommendation Intern", company: "Netflix", icon: "fas fa-film", location: "Mumbai", stipend: "₹50,000 / month", duration: "4 Months" },
+            { id: 15, role: "Database Developer Intern", company: "Oracle", icon: "fas fa-database", location: "Hyderabad", stipend: "₹35,000 / month", duration: "6 Months" },
+            { id: 16, role: "Hardware Engineering Intern", company: "Intel", icon: "fas fa-microchip", location: "Bangalore", stipend: "₹40,000 / month", duration: "6 Months" },
+            { id: 17, role: "Embedded Systems Intern", company: "Samsung", icon: "fas fa-mobile-alt", location: "Noida", stipend: "₹30,000 / month", duration: "6 Months" },
+            { id: 18, role: "Trust & Safety Intern", company: "Twitter (X)", icon: "fab fa-twitter", location: "Remote", stipend: "₹25,000 / month", duration: "3 Months" },
+            { id: 19, role: "Talent Solutions Intern", company: "LinkedIn", icon: "fab fa-linkedin", location: "Bangalore", stipend: "₹35,000 / month", duration: "4 Months" },
+            { id: 20, role: "Video Infrastructure Intern", company: "Zoom", icon: "fas fa-video", location: "Remote", stipend: "₹40,000 / month", duration: "6 Months" },
+            { id: 21, role: "iOS Developer Intern", company: "Apple", icon: "fab fa-apple", location: "Hyderabad", stipend: "₹55,000 / month", duration: "6 Months" },
+            { id: 22, role: "Platform Engineering", company: "Airbnb", icon: "fab fa-airbnb", location: "Remote", stipend: "₹45,000 / month", duration: "4 Months" },
+            { id: 23, role: "Full Stack Intern", company: "Dropbox", icon: "fab fa-dropbox", location: "Remote", stipend: "₹35,000 / month", duration: "6 Months" },
+            { id: 24, role: "DevRel Intern", company: "Slack", icon: "fab fa-slack", location: "Bangalore", stipend: "₹30,000 / month", duration: "3 Months" },
+            { id: 25, role: "Payments Engineer", company: "Stripe", icon: "fab fa-stripe", location: "Remote", stipend: "₹65,000 / month", duration: "6 Months" },
+            { id: 26, role: "FinTech Analyst", company: "PayPal", icon: "fab fa-paypal", location: "Chennai", stipend: "₹40,000 / month", duration: "6 Months" },
+            { id: 27, role: "Community Lead Intern", company: "Reddit", icon: "fab fa-reddit", location: "Remote", stipend: "₹25,000 / month", duration: "4 Months" },
+            { id: 28, role: "Visual Design Intern", company: "Pinterest", icon: "fab fa-pinterest", location: "Mumbai", stipend: "₹30,000 / month", duration: "6 Months" },
+            { id: 29, role: "AR Filter Designer", company: "Snapchat", icon: "fab fa-snapchat", location: "Remote", stipend: "₹35,000 / month", duration: "3 Months" },
+            { id: 30, role: "Video Algorithm Intern", company: "TikTok", icon: "fab fa-tiktok", location: "Gurugram", stipend: "₹45,000 / month", duration: "6 Months" }
+        ];
+
+        const translations = {
+            'EN': {
+                'nav_dashboard': 'Dashboard',
+                'nav_learning': 'Learning',
+                'search_placeholder': 'Search internships, companies or roles...',
+                'filter_text': 'Filter',
+                'featured_title': 'Explore Internships (30+)',
+                'remote_text': 'Remote',
+                'btn_apply': 'Apply Now',
+                'btn_applied': 'Applied ✓'
+            },
+            'TA': {
+                'nav_dashboard': 'டாஷ்போர்டு',
+                'nav_learning': 'கற்றல்',
+                'search_placeholder': 'பயிற்சிகள், நிறுவனங்களைத் தேடுங்கள்...',
+                'filter_text': 'வடிகட்டி',
+                'featured_title': 'பயிற்சிகளை ஆராயுங்கள் (30+)',
+                'remote_text': 'தொலைநிலை',
+                'btn_apply': 'இப்போது விண்ணப்பிக்கவும்',
+                'btn_applied': 'விண்ணப்பிக்கப்பட்டது ✓'
+            },
+            'TE': {
+                'nav_dashboard': 'డాష్‌బోర్డ్',
+                'nav_learning': 'అభ్యాసం',
+                'search_placeholder': 'ఇంటర్న్‌షిప్‌లు, కంపెనీలు వెతకండి...',
+                'filter_text': 'ఫిల్టర్',
+                'featured_title': 'ఇంటర్న్‌షిప్‌లను అన్వేషించండి (30+)',
+                'remote_text': 'రిమోట్',
+                'btn_apply': 'ఇప్పుడే దరఖాస్తు చేసుకోండి',
+                'btn_applied': 'దరఖాస్తు చేయబడింది ✓'
+            },
+            'ML': {
+                'nav_dashboard': 'ഡാഷ്‌ബോർഡ്',
+                'nav_learning': 'പഠനം',
+                'search_placeholder': 'ഇന്റേൺഷിപ്പുകൾ, കമ്പനികൾ തിരയുക...',
+                'filter_text': 'ഫിൽട്ടർ',
+                'featured_title': 'ഇന്റേൺഷിപ്പുകൾ പര്യവേക്ഷണം ചെയ്യുക (30+)',
+                'remote_text': 'റിമോട്ട്',
+                'btn_apply': 'ഇപ്പോൾ അപേക്ഷിക്കുക',
+                'btn_applied': 'അപേക്ഷിച്ചു ✓'
+            }
+        };
+
+        const grid = document.getElementById('internshipsGrid');
+        const userName = localStorage.getItem('userName') || 'Student';
+        let currentAppliedIds = JSON.parse(localStorage.getItem(userName + '_appliedInternships') || '[]');
+
+        function renderInternships(data = internships) {
+            grid.innerHTML = '';
+            data.forEach(internship => {
+                const isApplied = currentAppliedIds.includes(internship.id);
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                            <i class="${internship.icon} text-blue-700 dark:text-blue-400 text-xl"></i>
+                        </div>
+                        <span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs px-2 py-1 rounded-full font-bold">${internship.location}</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 dark:text-white mb-1">${internship.role}</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">${internship.company}</p>
+                    <div class="flex justify-between text-[10px] text-gray-400 mb-4 uppercase font-bold tracking-wider">
+                        <span>${internship.stipend}</span>
+                        <span>${internship.duration}</span>
+                    </div>
+                    <button onclick="openApplyModal(${internship.id})"
+                        id="btn-${internship.id}"
+                        class="w-full ${isApplied ? 'bg-green-600 cursor-default' : 'bg-blue-700 hover:bg-blue-800'} text-white py-2 rounded-lg font-bold transition shadow-md">
+                        <span data-i18n="${isApplied ? 'btn_applied' : 'btn_apply'}">${isApplied ? 'Applied ✓' : 'Apply Now'}</span>
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            applyTranslations(savedLang);
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = internships.filter(i =>
+                i.role.toLowerCase().includes(query) ||
+                i.company.toLowerCase().includes(query)
+            );
+            renderInternships(filtered);
+        }
+
+        let activeInternshipId = null;
+
+        function openApplyModal(id) {
+            if (currentAppliedIds.includes(id)) return;
+
+            const internship = internships.find(i => i.id === id);
+            activeInternshipId = id;
+
+            document.getElementById('modalIcon').innerHTML = `<i class="${internship.icon} text-blue-700 dark:text-blue-400 text-2xl"></i>`;
+            document.getElementById('modalTitle').innerText = internship.role;
+            document.getElementById('modalCompany').innerText = internship.company;
+
+            // Pre-fill name from localStorage
+            document.getElementById('applyName').value = userName;
+
+            document.getElementById('modalActionArea').classList.remove('hidden');
+            document.getElementById('successMessage').classList.add('hidden');
+
+            document.getElementById('detailsModal').classList.remove('hidden');
+            document.getElementById('detailsModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('detailsModal').classList.add('hidden');
+            document.getElementById('detailsModal').classList.remove('flex');
+            document.getElementById('applyForm').reset();
+        }
+
+        function handleApplySubmit(e) {
+            e.preventDefault();
+
+            const internship = internships.find(i => i.id === activeInternshipId);
+
+            // Save application state user-specifically
+            currentAppliedIds.push(activeInternshipId);
+            localStorage.setItem(userName + '_appliedInternships', JSON.stringify(currentAppliedIds));
+
+            // Show success content
+            document.getElementById('successRole').innerText = internship.role;
+            document.getElementById('successCompany').innerText = internship.company;
+            document.getElementById('modalActionArea').classList.add('hidden');
+            document.getElementById('successMessage').classList.remove('hidden');
+
+            // Update the button on the main grid
+            const btn = document.getElementById(`btn-${activeInternshipId}`);
+            if (btn) {
+                const savedLang = localStorage.getItem('selectedLang') || 'EN';
+                const appliedText = (translations[savedLang] || translations['EN'])['btn_applied'];
+                btn.innerHTML = `<span data-i18n="btn_applied">${appliedText}</span>`;
+                btn.classList.replace('bg-blue-700', 'bg-green-600');
+                btn.classList.add('cursor-default');
+                btn.onclick = null;
+            }
+        }
+
+        function applyTranslations(lang) {
+            const langData = translations[lang.toUpperCase()] || translations['EN'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = langData[key];
+                    } else {
+                        el.innerText = langData[key];
+                    }
+                }
+            });
+        }
+
+        window.onload = function() {
+            const userName = localStorage.getItem('userName') || 'Student';
+            document.getElementById('userName').innerText = userName;
+            const savedAvatar = localStorage.getItem('userAvatar');
+            document.getElementById('userAvatar').src = savedAvatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=1d4ed8&color=fff`;
+
+            if (localStorage.getItem('theme') === 'dark') enableDarkMode();
+
+            const savedLang = localStorage.getItem('selectedLang') || 'EN';
+            document.getElementById('currentLangText').innerText = savedLang;
+
+            renderInternships();
+            applyTranslations(savedLang);
+        };
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        }
+
+        function enableDarkMode() {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function disableDarkMode() {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function setLanguage(code, name) {
+            const shortName = code.toUpperCase();
+            localStorage.setItem('selectedLang', shortName);
+            document.getElementById('currentLangText').innerText = shortName;
+            document.getElementById('languageDropdown').classList.add('hidden');
+            applyTranslations(shortName);
+        }
+
+        function toggleLanguage(e) {
+            e.stopPropagation();
+            document.getElementById('languageDropdown').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('languageDropdown');
+            if (dropdown && !dropdown.contains(e.target)) dropdown.classList.add('hidden');
+        });
+
+        function logout() {
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userAvatar');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
