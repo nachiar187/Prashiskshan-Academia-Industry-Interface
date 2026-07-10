@@ -29,9 +29,9 @@ Prashiskshan – an App for Academia Industry Interface is a web-based platform 
 
 ### Back-End / Database
 - Google Firebase
-- Authentication
-- Firestore
-- Analytics
+  - Authentication
+  - Firestore
+  - Analytics
 
 ### Version Control
 - Git
