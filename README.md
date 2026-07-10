@@ -21,12 +21,30 @@ Prashiskshan – an App for Academia Industry Interface is a web-based platform 
 
 ## 🛠️ Technologies Used
 
+### Front-End
 - HTML5
 - CSS3
+- Tailwind CSS
 - JavaScript
-- Firebase
+
+### Back-End / Database
+- Google Firebase
+- Authentication
+- Firestore
+- Analytics
+
+### Version Control
+- Git
+- GitHub
+
+### Browser
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+
+### IDE / Code Editor
 - Visual Studio Code
-- Git & GitHub
+- IntelliJ IDEA
 
 ## 📁 Project Structure
 
