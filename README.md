@@ -1,4 +1,4 @@
-# 🎓 Prashiskshan - an App for Academia Industry Interface
+# 🎓 Prashiskshan - An app for Academia Industry Interface
 
 ## 📌 Overview
 
