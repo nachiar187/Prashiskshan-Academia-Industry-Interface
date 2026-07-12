@@ -2,7 +2,7 @@
 
 ## 📌 Overview
 
-Prashiskshan – an App for Academia Industry Interface is a web-based platform that bridges the gap between students, educational institutions, and industries. It provides a centralized environment where students can access internships, certifications, learning resources, AI assistance, resumes, analytics, and career development tools.
+Prashiskshan – An app for Academia Industry Interface is a web-based platform that bridges the gap between students, educational institutions, and industries. It provides a centralized environment where students can access internships, certifications, learning resources, AI assistance, resumes, analytics, and career development tools.
 
 ## 🚀 Features
 
@@ -36,11 +36,6 @@ Prashiskshan – an App for Academia Industry Interface is a web-based platform 
 ### Version Control
 - Git
 - GitHub
-
-### Browser
-- Google Chrome
-- Microsoft Edge
-- Mozilla Firefox
 
 ### IDE / Code Editor
 - Visual Studio Code
